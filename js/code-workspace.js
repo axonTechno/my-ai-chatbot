@@ -39,7 +39,6 @@ function render(forceScroll = false) {
   const list = $("#codeMessages");
   if (!welcome || !list) return;
   const area = $("#codeChatArea");
-  const nearBottom = !area || area.scrollHeight - area.scrollTop - area.clientHeight < 100;
   const hasMessages = conversationVisible && messages.length > 0;
   welcome.classList.toggle("hidden", hasMessages);
   list.classList.toggle("hidden", !hasMessages);
@@ -110,7 +109,8 @@ function render(forceScroll = false) {
     requestAnimationFrame(() => {
       if (forceScroll) {
         // Place the newest user message in the upper-middle, like a fresh ChatGPT turn.
-        const latestUser = list.querySelector(".code-message.user:last-of-type");
+        const userMessages = list.querySelectorAll(".code-message.user");
+        const latestUser = userMessages[userMessages.length - 1];
         if (latestUser) {
           const targetTop = Math.max(0, latestUser.offsetTop - area.clientHeight * 0.27);
           area.scrollTo({ top: targetTop, behavior: "smooth" });
