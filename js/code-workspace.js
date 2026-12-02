@@ -18,6 +18,7 @@ let messages = [];
 let busy = false;
 let controller = null;
 let activeAssistantId = null;
+let conversationVisible = false;
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -39,7 +40,7 @@ function render(forceScroll = false) {
   if (!welcome || !list) return;
   const area = $("#codeChatArea");
   const nearBottom = !area || area.scrollHeight - area.scrollTop - area.clientHeight < 100;
-  const hasMessages = messages.length > 0;
+  const hasMessages = conversationVisible && messages.length > 0;
   welcome.classList.toggle("hidden", hasMessages);
   list.classList.toggle("hidden", !hasMessages);
   list.replaceChildren();
@@ -129,6 +130,7 @@ async function retryAssistant(messageId) {
   const user = messages[index - 1];
   if (user.role !== "user") return;
   messages = messages.slice(0, index);
+  conversationVisible = true;
   const assistant = { id: crypto.randomUUID(), role: "assistant", content: "", pending: true, time: Date.now() };
   messages.push(assistant);
   await requestAssistant(user.content, assistant);
@@ -142,6 +144,7 @@ async function submitMessage() {
   const user = { id: crypto.randomUUID(), role: "user", content: text, time: Date.now() };
   const assistant = { id: crypto.randomUUID(), role: "assistant", content: "", pending: true, time: Date.now() };
   messages.push(user, assistant);
+  conversationVisible = true;
   saveMessages(); render(true);
   input.value = ""; input.style.height = "auto";
   await requestAssistant(text, assistant);
@@ -200,8 +203,8 @@ function openCodeWorkspace() {
   page.classList.remove("hidden");
   const menu = $("#codeMenuBtn");
   menu?.setAttribute("aria-expanded", "false");
+  conversationVisible = false;
   render();
-  if (!busy) $("#codeMessageInput")?.focus();
 }
 
 function closeCodeWorkspace() {
