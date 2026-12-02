@@ -83,7 +83,7 @@ function render() {
         body.appendChild(thinking);
       }
       node.appendChild(body);
-      if (message.content && !message.pending && !message.error) {
+      if (message.content && !message.pending && !message.error && !busy) {
         const actions = document.createElement("div");
         actions.className = "code-ai-actions";
         const addAction = (icon, label, callback, active = false) => {
