@@ -540,3 +540,47 @@ body.dark .brand {
   height: 76px;
   object-fit: contain;
 }
+
+
+/* AXON Code — balanced welcome placement, anchored turns and a soft lower fade. */
+.code-messages {
+  box-sizing: border-box;
+  min-height: calc(100% + 25vh);
+  padding-top: 25vh;
+  padding-bottom: 28vh;
+}
+.code-welcome {
+  transform: translateY(30px);
+  font-size: clamp(20px, 4.8vw, 22px);
+  gap: 13px;
+  animation: codeWelcomeIn .42s cubic-bezier(.2,.75,.25,1) both;
+}
+.code-welcome-logo {
+  width: 64px;
+  height: 64px;
+}
+.code-composer-wrap {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--bg) 88%, transparent) 22%,
+    var(--bg) 54%,
+    color-mix(in srgb, #287DEB 9%, var(--bg)) 100%
+  );
+}
+.code-composer {
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.code-composer:focus-within {
+  transform: translateY(-1px);
+}
+.code-user-bubble {
+  animation: codeMessageIn .22s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes codeWelcomeIn {
+  from { opacity: 0; transform: translateY(39px); }
+  to { opacity: 1; transform: translateY(30px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-welcome, .code-user-bubble, .code-composer { animation: none; transition: none; }
+}
