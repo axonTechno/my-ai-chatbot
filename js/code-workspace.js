@@ -39,7 +39,6 @@ function render(forceScroll = false) {
   const list = $("#codeMessages");
   if (!welcome || !list) return;
   const area = $("#codeChatArea");
-  const nearBottom = !area || area.scrollHeight - area.scrollTop - area.clientHeight < 100;
   const hasMessages = conversationVisible && messages.length > 0;
   welcome.classList.toggle("hidden", hasMessages);
   list.classList.toggle("hidden", !hasMessages);
@@ -106,9 +105,33 @@ function render(forceScroll = false) {
     }
     list.appendChild(node);
   });
-  if (area && (forceScroll || nearBottom)) {
+  if (area) {
     requestAnimationFrame(() => {
-      area.scrollTo({ top: area.scrollHeight, behavior: forceScroll ? "smooth" : "auto" });
+      if (forceScroll) {
+        // Place the newest user message in the upper-middle, like a fresh ChatGPT turn.
+        const userMessages = list.querySelectorAll(".code-message.user");
+        const latestUser = userMessages[userMessages.length - 1];
+        if (latestUser) {
+          const userTopInViewport = latestUser.getBoundingClientRect().top - area.getBoundingClientRect().top;
+          const targetTop = Math.max(0, area.scrollTop + userTopInViewport - area.clientHeight * 0.27);
+          area.scrollTo({ top: targetTop, behavior: "smooth" });
+        }
+        return;
+      }
+
+      // Keep short exchanges anchored in place. Once the reply grows past the
+      // visible area, gently follow its newest content instead of jumping to bottom.
+      const lastMessage = list.lastElementChild;
+      if (lastMessage) {
+        const areaBottom = area.getBoundingClientRect().bottom - 76;
+        const messageBottom = lastMessage.getBoundingClientRect().bottom;
+        if (messageBottom > areaBottom) {
+          area.scrollTo({
+            top: area.scrollTop + messageBottom - areaBottom,
+            behavior: "smooth"
+          });
+        }
+      }
     });
   }
 }
