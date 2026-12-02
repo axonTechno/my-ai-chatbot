@@ -121,9 +121,17 @@ export function initCodeWorkspace() {
     closeSidebar();
     render();
   });
-  $("#codeMenuBtn")?.addEventListener("click", () => openSidebar());
+  $("#codeMenuBtn")?.addEventListener("click", () => {
+    $("#codeMenuBtn")?.setAttribute("aria-expanded", "true");
+    openSidebar();
+  });
   $("#sidebarOverlay")?.addEventListener("click", () => {
     $("#codeMenuBtn")?.setAttribute("aria-expanded", "false");
+  });
+  ["#newChatBtn", "#generateImagesBtn", "#yourImagesBtn", "#settingsBtn", "#accountBtn"].forEach((selector) => {
+    $(selector)?.addEventListener("click", () => {
+      $("#axonCodePage")?.classList.add("hidden");
+    });
   });
   $("#codeComposerForm")?.addEventListener("submit", (event) => {
     event.preventDefault();
