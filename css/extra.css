@@ -521,3 +521,22 @@ body.dark .brand {
 @keyframes codeMessageIn { from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:translateY(0)} }
 @keyframes codeActionsIn { from{opacity:0;transform:translateY(3px)} to{opacity:.88;transform:translateY(0)} }
 @media (prefers-reduced-motion:reduce){.code-message,.code-ai-actions{animation:none}.code-thinking span{animation:none;opacity:.65}}
+
+
+/* AXON Code entry screen: brand mark above a calm, medium-size welcome line. */
+.code-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: -.25px;
+}
+.code-welcome-logo {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
