@@ -112,7 +112,8 @@ function render(forceScroll = false) {
         const userMessages = list.querySelectorAll(".code-message.user");
         const latestUser = userMessages[userMessages.length - 1];
         if (latestUser) {
-          const targetTop = Math.max(0, latestUser.offsetTop - area.clientHeight * 0.27);
+          const userTopInViewport = latestUser.getBoundingClientRect().top - area.getBoundingClientRect().top;
+          const targetTop = Math.max(0, area.scrollTop + userTopInViewport - area.clientHeight * 0.27);
           area.scrollTo({ top: targetTop, behavior: "smooth" });
         }
         return;
