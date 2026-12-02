@@ -18,6 +18,7 @@ let messages = [];
 let busy = false;
 let controller = null;
 let activeAssistantId = null;
+let conversationVisible = false;
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -33,13 +34,13 @@ function saveMessages() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); }
   catch (error) { console.warn("[axon-code] could not save conversation", error); }
 }
-function render() {
+function render(forceScroll = false) {
   const welcome = $("#codeWelcome");
   const list = $("#codeMessages");
   if (!welcome || !list) return;
   const area = $("#codeChatArea");
   const nearBottom = !area || area.scrollHeight - area.scrollTop - area.clientHeight < 100;
-  const hasMessages = messages.length > 0;
+  const hasMessages = conversationVisible && messages.length > 0;
   welcome.classList.toggle("hidden", hasMessages);
   list.classList.toggle("hidden", !hasMessages);
   list.replaceChildren();
@@ -105,7 +106,11 @@ function render() {
     }
     list.appendChild(node);
   });
-  if (area && nearBottom) area.scrollTop = area.scrollHeight;
+  if (area && (forceScroll || nearBottom)) {
+    requestAnimationFrame(() => {
+      area.scrollTo({ top: area.scrollHeight, behavior: forceScroll ? "smooth" : "auto" });
+    });
+  }
 }
 function openUserMenu(message, index, anchor) {
   openMenu([
@@ -125,6 +130,7 @@ async function retryAssistant(messageId) {
   const user = messages[index - 1];
   if (user.role !== "user") return;
   messages = messages.slice(0, index);
+  conversationVisible = true;
   const assistant = { id: crypto.randomUUID(), role: "assistant", content: "", pending: true, time: Date.now() };
   messages.push(assistant);
   await requestAssistant(user.content, assistant);
@@ -138,13 +144,14 @@ async function submitMessage() {
   const user = { id: crypto.randomUUID(), role: "user", content: text, time: Date.now() };
   const assistant = { id: crypto.randomUUID(), role: "assistant", content: "", pending: true, time: Date.now() };
   messages.push(user, assistant);
-  saveMessages(); render();
+  conversationVisible = true;
+  saveMessages(); render(true);
   input.value = ""; input.style.height = "auto";
   await requestAssistant(text, assistant);
 }
 async function requestAssistant(text, assistant) {
-  setBusy(true);
   activeAssistantId = assistant.id;
+  setBusy(true);
   controller = new AbortController();
   try {
     const history = [
@@ -196,8 +203,8 @@ function openCodeWorkspace() {
   page.classList.remove("hidden");
   const menu = $("#codeMenuBtn");
   menu?.setAttribute("aria-expanded", "false");
+  conversationVisible = false;
   render();
-  if (!busy) $("#codeMessageInput")?.focus();
 }
 
 function closeCodeWorkspace() {
