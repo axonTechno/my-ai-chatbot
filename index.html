@@ -95,6 +95,7 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"/></symbol>
   <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
   <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18 15.5 19 18l2.5 1-2.5 1-1 2.5-1-2.5L14.5 19l2.5-1z"/></symbol>
   <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4-2.4M19 12.9a10 10 0 0 0-3.3-2.2M2 8.8a15 15 0 0 1 5.2-2.6M22 8.8a15 15 0 0 0-8.6-2.7"/><path d="M12 20h.01"/></symbol>
   <symbol id="i-duplicate" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
@@ -141,6 +142,10 @@
       </div>
     </div>
 
+    <button class="nav-item" id="axonCodeBtn">
+      <svg aria-hidden="true"><use href="#i-code"/></svg>
+      <span>AXON Code</span>
+    </button>
     <button class="nav-item" id="generateImagesBtn">
       <svg><use href="#i-sparkles"/></svg>
       <span>Generate images</span>
@@ -254,6 +259,25 @@
       <input type="file" id="fileInput" class="hidden" accept="image/*,video/mp4,.mp4" multiple>
     </div>
   </main>
+
+  <!-- Dedicated AXON Code workspace: one persistent conversation. -->
+  <section class="axon-code-page hidden" id="axonCodePage" aria-label="AXON Code workspace">
+    <button class="code-menu-button" id="codeMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <section class="code-chat-area" id="codeChatArea" aria-live="polite" aria-relevant="additions text">
+      <div class="code-welcome" id="codeWelcome">Start with AXON code</div>
+      <div class="code-messages hidden" id="codeMessages"></div>
+    </section>
+    <form class="code-composer-wrap" id="codeComposerForm">
+      <div class="code-composer">
+        <textarea id="codeMessageInput" rows="1" placeholder="Message AXON Code..." aria-label="Message AXON Code"></textarea>
+        <button class="code-send-button" id="codeSendButton" type="submit" aria-label="Send message">
+          <svg aria-hidden="true"><use href="#i-arrow-up"/></svg>
+        </button>
+      </div>
+    </form>
+  </section>
 </div>
 
 <!-- ================= GENERIC SHEET / CONFIRM / MENU ================= -->

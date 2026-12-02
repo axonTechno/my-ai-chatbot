@@ -28,6 +28,7 @@ import { initPWA, initNetworkWatcher } from "./pwa.js";
 import { flushOutbox, isSignedIn, backendConfigured, refreshSession } from "./backend.js";
 import { currentModelLabel } from "./ai.js";
 import { closeShareSheet } from "./share.js";
+import { initCodeWorkspace } from "./code-workspace.js";
 
 async function boot() {
   loadAll();
@@ -59,6 +60,7 @@ async function boot() {
   applyTextSize();
 
   initSidebar();
+  initCodeWorkspace();
   initGallery();
   initImageGenerator();
   initSettings();
