@@ -106,9 +106,31 @@ function render(forceScroll = false) {
     }
     list.appendChild(node);
   });
-  if (area && (forceScroll || nearBottom)) {
+  if (area) {
     requestAnimationFrame(() => {
-      area.scrollTo({ top: area.scrollHeight, behavior: forceScroll ? "smooth" : "auto" });
+      if (forceScroll) {
+        // Place the newest user message in the upper-middle, like a fresh ChatGPT turn.
+        const latestUser = list.querySelector(".code-message.user:last-of-type");
+        if (latestUser) {
+          const targetTop = Math.max(0, latestUser.offsetTop - area.clientHeight * 0.27);
+          area.scrollTo({ top: targetTop, behavior: "smooth" });
+        }
+        return;
+      }
+
+      // Keep short exchanges anchored in place. Once the reply grows past the
+      // visible area, gently follow its newest content instead of jumping to bottom.
+      const lastMessage = list.lastElementChild;
+      if (lastMessage) {
+        const areaBottom = area.getBoundingClientRect().bottom - 76;
+        const messageBottom = lastMessage.getBoundingClientRect().bottom;
+        if (messageBottom > areaBottom) {
+          area.scrollTo({
+            top: area.scrollTop + messageBottom - areaBottom,
+            behavior: "smooth"
+          });
+        }
+      }
     });
   }
 }
