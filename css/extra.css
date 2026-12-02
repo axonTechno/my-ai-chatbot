@@ -454,14 +454,14 @@ body.dark .brand {
   align-items: flex-end;
   gap: 8px;
   padding: 8px 8px 8px 17px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: 25px;
   background: var(--surface);
-  box-shadow: 0 3px 16px rgba(30,20,60,.055);
+  box-shadow: 0 3px 16px rgba(0,0,0,.035);
 }
 .code-composer:focus-within {
-  border-color: rgba(85,182,255,.55);
-  box-shadow: 0 3px 18px rgba(85,182,255,.13);
+  border-color: var(--border);
+  box-shadow: 0 3px 16px rgba(0,0,0,.045);
 }
 .code-composer textarea {
   flex: 1;
