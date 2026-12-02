@@ -174,3 +174,76 @@ async function requestAssistant(text, assistant) {
   }
 }
 
+function setBusy(value) {
+  busy = Boolean(value);
+  const button = $("#codeSendButton");
+  if (button) {
+    button.disabled = busy;
+    button.setAttribute("aria-label", busy ? "Generating response" : "Send message");
+  }
+  const input = $("#codeMessageInput");
+  if (input) input.disabled = busy;
+  render();
+}
+
+function openCodeWorkspace() {
+  const page = $("#axonCodePage");
+  const main = $("#main");
+  if (!page || !main) return;
+  closeSidebar();
+  document.querySelectorAll(".full-page").forEach((item) => item.classList.add("hidden"));
+  main.classList.add("hidden");
+  page.classList.remove("hidden");
+  const menu = $("#codeMenuBtn");
+  menu?.setAttribute("aria-expanded", "false");
+  render();
+  if (!busy) $("#codeMessageInput")?.focus();
+}
+
+function closeCodeWorkspace() {
+  $("#axonCodePage")?.classList.add("hidden");
+  $("#main")?.classList.remove("hidden");
+}
+
+export function initCodeWorkspace() {
+  loadMessages();
+  render();
+
+  $("#axonCodeBtn")?.addEventListener("click", openCodeWorkspace);
+
+  $("#codeMenuBtn")?.addEventListener("click", () => {
+    const opening = !document.querySelector("#sidebar")?.classList.contains("open");
+    if (opening) openSidebar();
+    else closeSidebar();
+    $("#codeMenuBtn")?.setAttribute("aria-expanded", String(opening));
+  });
+
+  $("#codeComposerForm")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    submitMessage();
+  });
+
+  $("#codeMessageInput")?.addEventListener("input", (event) => {
+    const input = event.currentTarget;
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 150) + "px";
+  });
+
+  $("#codeMessageInput")?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      submitMessage();
+    }
+  });
+
+  // Any normal navigation or recent-chat selection exits the isolated code view.
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || target.closest("#axonCodeBtn") || target.closest("#codeMenuBtn")) return;
+    if (target.closest("#sidebar") || target.closest("[data-back]")) closeCodeWorkspace();
+  }, true);
+
+  document.addEventListener("axon:chat-changed", closeCodeWorkspace);
+  document.addEventListener("axon:open-account", closeCodeWorkspace);
+  document.addEventListener("axon:open-settings", closeCodeWorkspace);
+}
