@@ -2,6 +2,7 @@
 import { sendChat } from "./ai.js";
 import { renderMarkdown } from "./markdown.js";
 import { openSidebar, closeSidebar } from "./sidebar.js";
+import { copyText, openMenu, toast } from "./ui.js";
 
 const STORAGE_KEY = "axon_code_chat_v1";
 const CODING_SYSTEM = [
@@ -16,6 +17,7 @@ const CODING_SYSTEM = [
 let messages = [];
 let busy = false;
 let controller = null;
+let activeAssistantId = null;
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -35,126 +37,140 @@ function render() {
   const welcome = $("#codeWelcome");
   const list = $("#codeMessages");
   if (!welcome || !list) return;
+  const area = $("#codeChatArea");
+  const nearBottom = !area || area.scrollHeight - area.scrollTop - area.clientHeight < 100;
   const hasMessages = messages.length > 0;
   welcome.classList.toggle("hidden", hasMessages);
   list.classList.toggle("hidden", !hasMessages);
   list.replaceChildren();
-  for (const message of messages) {
+  messages.forEach((message, index) => {
     const node = document.createElement("article");
     node.className = "code-message " + message.role;
-    if (message.role === "user") node.textContent = message.content;
-    else {
+    if (message.role === "user") {
+      const bubble = document.createElement("div");
+      bubble.className = "code-user-bubble";
+      const content = document.createElement("div");
+      content.className = "code-user-content";
+      content.textContent = message.content;
+      bubble.appendChild(content);
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "code-user-more";
+      more.setAttribute("aria-label", "Message options");
+      more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></svg>';
+      more.addEventListener("click", (event) => {
+        event.stopPropagation();
+        openUserMenu(message, index, more);
+      });
+      bubble.appendChild(more);
+      let pressTimer;
+      let longPressed = false;
+      bubble.addEventListener("pointerdown", () => {
+        longPressed = false;
+        pressTimer = setTimeout(() => { longPressed = true; openUserMenu(message, index, more); }, 480);
+      });
+      ["pointerup","pointerleave","pointercancel"].forEach(type => bubble.addEventListener(type, () => clearTimeout(pressTimer)));
+      node.appendChild(bubble);
+    } else {
       const body = document.createElement("div");
       body.className = "msg-body";
-      body.appendChild(renderMarkdown(message.content));
+      if (message.content) body.appendChild(renderMarkdown(message.content));
+      else if (busy && message.id === activeAssistantId) {
+        const thinking = document.createElement("div");
+        thinking.className = "code-thinking";
+        thinking.setAttribute("aria-label", "AXON is thinking");
+        thinking.innerHTML = "<span></span><span></span><span></span>";
+        body.appendChild(thinking);
+      }
       node.appendChild(body);
+      if (message.content && !message.pending && !message.error) {
+        const actions = document.createElement("div");
+        actions.className = "code-ai-actions";
+        const addAction = (icon, label, callback, active = false) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.setAttribute("aria-label", label);
+          button.title = label;
+          button.classList.toggle("active", active);
+          button.innerHTML = icon;
+          button.addEventListener("click", callback);
+          actions.appendChild(button);
+        };
+        addAction('<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', "Copy", async () => toast(await copyText(message.content) ? "Copied" : "Could not copy"));
+        addAction('<svg viewBox="0 0 24 24"><path d="M7 10v10H4V10zM7 10l5-7a2 2 0 0 1 2 2l-1 5h5a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 1H7"/></svg>', "Like", () => { message.rating = message.rating === "like" ? null : "like"; saveMessages(); render(); }, message.rating === "like");
+        addAction('<svg viewBox="0 0 24 24"><path d="M7 14V4H4v10zM7 14l5 7a2 2 0 0 0 2-2l-1-5h5a2 2 0 0 0 2-2l-2-7a2 2 0 0 0-2-1H7"/></svg>', "Dislike", () => { message.rating = message.rating === "dislike" ? null : "dislike"; saveMessages(); render(); }, message.rating === "dislike");
+        if (index === messages.length - 1) addAction('<svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>', "Retry", () => retryAssistant(message.id));
+        node.appendChild(actions);
+      }
     }
     list.appendChild(node);
-  }
-  const area = $("#codeChatArea");
-  if (area) area.scrollTop = area.scrollHeight;
+  });
+  if (area && nearBottom) area.scrollTop = area.scrollHeight;
 }
-function setBusy(value) {
-  busy = value;
-  const button = $("#codeSendButton");
-  const input = $("#codeMessageInput");
-  if (button) button.disabled = value;
-  if (input) input.disabled = value;
+function openUserMenu(message, index, anchor) {
+  openMenu([
+    { label: "Copy message", icon: "i-copy", onClick: async () => toast(await copyText(message.content) ? "Copied" : "Could not copy") },
+    { label: "Edit message", icon: "i-edit", onClick: () => {
+      messages = messages.slice(0, index);
+      saveMessages(); render();
+      const input = $("#codeMessageInput");
+      if (input) { input.value = message.content; input.focus(); input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight,150)+"px"; }
+    }}
+  ], anchor);
+}
+async function retryAssistant(messageId) {
+  if (busy) return;
+  const index = messages.findIndex(m => m.id === messageId);
+  if (index < 1) return;
+  const user = messages[index - 1];
+  if (user.role !== "user") return;
+  messages = messages.slice(0, index);
+  const assistant = { id: crypto.randomUUID(), role: "assistant", content: "", pending: true, time: Date.now() };
+  messages.push(assistant);
+  await requestAssistant(user.content, assistant);
 }
 async function submitMessage() {
   if (busy) return;
   const input = $("#codeMessageInput");
   const text = (input?.value || "").trim();
   if (!text) return;
-  if (navigator.onLine === false) {
-    const node = document.createElement("article");
-    node.className = "code-message assistant";
-    node.textContent = "Connect to the internet to send a coding message.";
-    $("#codeMessages")?.appendChild(node);
-    return;
-  }
-  messages.push({ role: "user", content: text, time: Date.now() });
-  const assistant = { role: "assistant", content: "", time: Date.now() };
-  messages.push(assistant);
-  saveMessages();
-  render();
-  input.value = "";
-  input.style.height = "auto";
+  if (navigator.onLine === false) { toast("Connect to the internet to send a coding message"); return; }
+  const user = { id: crypto.randomUUID(), role: "user", content: text, time: Date.now() };
+  const assistant = { id: crypto.randomUUID(), role: "assistant", content: "", pending: true, time: Date.now() };
+  messages.push(user, assistant);
+  saveMessages(); render();
+  input.value = ""; input.style.height = "auto";
+  await requestAssistant(text, assistant);
+}
+async function requestAssistant(text, assistant) {
   setBusy(true);
+  activeAssistantId = assistant.id;
   controller = new AbortController();
   try {
     const history = [
       { role: "system", content: CODING_SYSTEM },
-      ...messages.slice(0, -1).map(({ role, content }) => ({ role, content }))
+      ...messages.filter(m => m.id !== assistant.id).map(({ role, content }) => ({ role, content }))
     ];
     const result = await sendChat({
-      message: text,
-      history,
-      signal: controller.signal,
+      message: text, history, signal: controller.signal,
       onDelta: (chunk) => {
+        assistant.pending = false;
         assistant.content += chunk;
-        saveMessages();
-        render();
+        saveMessages(); render();
       }
     });
     if (!assistant.content && result?.text) assistant.content = result.text;
-    saveMessages();
-    render();
+    assistant.pending = false;
+    if (!assistant.content) assistant.content = "I couldn't generate a response. Please retry.";
+    saveMessages(); render();
   } catch (error) {
-    if (error?.code !== "aborted") {
-      assistant.content = error?.message || "I couldn't complete that request. Please try again.";
-      assistant.error = true;
-      saveMessages();
-      render();
-    }
+    assistant.pending = false;
+    assistant.error = true;
+    assistant.content = error?.code === "aborted" ? "Response stopped." : (error?.message || "I couldn't complete that request. Please try again.");
+    saveMessages(); render();
   } finally {
-    controller = null;
-    setBusy(false);
-    input?.focus();
+    controller = null; activeAssistantId = null; setBusy(false);
+    $("#codeMessageInput")?.focus();
   }
 }
-export function initCodeWorkspace() {
-  loadMessages();
-  render();
-  $("#axonCodeBtn")?.addEventListener("click", () => {
-    $("#axonCodePage")?.classList.remove("hidden");
-    closeSidebar();
-    render();
-  });
-  $("#codeMenuBtn")?.addEventListener("click", () => {
-    $("#codeMenuBtn")?.setAttribute("aria-expanded", "true");
-    openSidebar();
-  });
-  $("#sidebarOverlay")?.addEventListener("click", () => {
-    $("#codeMenuBtn")?.setAttribute("aria-expanded", "false");
-  });
-  ["#newChatBtn", "#generateImagesBtn", "#yourImagesBtn", "#settingsBtn", "#accountBtn"].forEach((selector) => {
-    $(selector)?.addEventListener("click", () => {
-      $("#axonCodePage")?.classList.add("hidden");
-    });
-  });
-  $("#codeComposerForm")?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    submitMessage();
-  });
-  $("#codeMessageInput")?.addEventListener("input", (event) => {
-    const input = event.currentTarget;
-    input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 150) + "px";
-  });
-  $("#codeMessageInput")?.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      $("#codeComposerForm")?.requestSubmit();
-    }
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !$("#axonCodePage")?.classList.contains("hidden")) {
-      if (!$("#sidebar")?.classList.contains("open")) $("#axonCodePage")?.classList.add("hidden");
-    }
-  });
-  window.addEventListener("pagehide", saveMessages);
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") saveMessages();
-  });
-}
+
