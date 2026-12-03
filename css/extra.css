@@ -638,7 +638,7 @@ body.dark .history-item.active { background: #292a2d !important; }
   margin-left: auto;
 }
 
-.profile-editor-avatar { align-items: center; }
+.profile-editor-avatar { flex-direction: column; align-items: center; }
 .profile-avatar-wrap {
   position: relative;
   width: 76px;
