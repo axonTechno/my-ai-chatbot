@@ -4,11 +4,11 @@
    voice, PWA and global keyboard shortcuts.
    ========================================================= */
 
-import { loadAll, store, persistChats, flushSaveChats, createChat, sortedChats } from "./state.js";
+import { loadAll, store, persistChats, persistSettings, flushSaveChats, createChat, sortedChats } from "./state.js";
 import { migrateLegacyImages } from "./image-store.js";
 import { initGallery } from "./gallery.js";
 import { initImageGenerator } from "./image-generator.js";
-import { $, $$, toast, copyText, closeMenu, closeImageViewer } from "./ui.js";
+import { $, $, toast, copyText, closeMenu, closeImageViewer, openMenu } from "./ui.js";
 import {
   initChatComposer,
   renderMessages,
@@ -114,6 +114,30 @@ async function boot() {
   };
   paintModelTag();
   document.addEventListener("axon:settings-changed", paintModelTag);
+
+  const reasoningModes = [
+    { id: "auto", label: "AXON Auto" },
+    { id: "deep", label: "Deep Thinking" },
+    { id: "advanced", label: "Advance Reasoning" }
+  ];
+  const paintReasoningMode = () => {
+    const current = reasoningModes.find((item) => item.id === (store.settings.reasoningMode || "auto")) || reasoningModes[0];
+    const label = $("#reasoningModeLabel");
+    if (label) label.textContent = current.label;
+  };
+  $("#reasoningModeBtn")?.addEventListener("click", (event) => {
+    openMenu(reasoningModes.map((item) => ({
+      label: item.label,
+      selected: item.id === (store.settings.reasoningMode || "auto"),
+      onClick: () => {
+        store.settings.reasoningMode = item.id;
+        persistSettings();
+        paintReasoningMode();
+        document.dispatchEvent(new CustomEvent("axon:settings-changed"));
+      }
+    })), event.currentTarget);
+  });
+  paintReasoningMode();
 
   $("#scrollBottomBtn")?.addEventListener("click", () => scrollToBottom(true));
 

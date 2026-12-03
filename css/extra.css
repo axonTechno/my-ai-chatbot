@@ -584,3 +584,166 @@ body.dark .brand {
 @media (prefers-reduced-motion: reduce) {
   .code-welcome, .code-user-bubble, .code-composer { animation: none; transition: none; }
 }
+
+
+/* AXON refresh: neutral recent history, header controls and code model picker. */
+.history-item:hover,
+.history-item.active {
+  background: #f0f1f3 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.history-item.active { border-radius: 10px; }
+body.dark .history-item:hover,
+body.dark .history-item.active { background: #292a2d !important; }
+.history-item .hi-icon { display: none !important; }
+
+.reasoning-selector {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.reasoning-selector:hover { background: var(--surface-2); }
+.reasoning-selector svg { width: 15px; height: 15px; color: var(--muted); }
+.topbar-feedback {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 0 3px;
+  animation: fadeIn .12s ease both;
+}
+.topbar-right { margin-left: auto; }
+
+.action-menu button.selected { background: var(--surface-2); }
+.action-menu button .menu-brand-logo {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.action-menu button .menu-item-label { flex: 1; min-width: 0; }
+.action-menu button .menu-selected-check {
+  color: var(--muted);
+  font-size: 14px;
+  margin-left: auto;
+}
+
+.profile-editor-avatar { flex-direction: column; align-items: center; }
+.profile-avatar-wrap {
+  position: relative;
+  width: 76px;
+  height: 76px;
+}
+.account-avatar,
+.sidebar-avatar {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: #dceeff;
+  background-position: center;
+  background-size: cover;
+  color: #174f87;
+  font-weight: 650 !important;
+  line-height: 1;
+  text-align: center;
+}
+.sidebar-avatar {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  font-size: 15px;
+}
+.account-avatar {
+  width: 76px;
+  height: 76px;
+  border: 2px solid var(--border);
+  font-size: 29px;
+}
+.account-avatar.has-photo,
+.sidebar-avatar.has-photo { color: transparent; }
+.profile-photo-edit {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 7px rgba(0,0,0,.12);
+}
+.profile-photo-edit svg { width: 14px; height: 14px; }
+.profile-photo-remove {
+  margin-top: 9px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.profile-photo-remove:hover { background: var(--surface-2); }
+
+.code-composer-wrap {
+  max-width: 980px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+.code-composer {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 3px !important;
+  padding: 8px 10px 8px 15px !important;
+}
+.code-composer-model-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 27px;
+}
+.code-model-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 27px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+}
+.code-model-button:hover { background: var(--surface-2); }
+.code-model-button svg { width: 14px; height: 14px; color: var(--muted); }
+.code-composer-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.code-composer-input-row textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .topbar { padding-left: 8px; padding-right: 8px; }
+  .topbar-right { gap: 2px; }
+  .reasoning-selector { font-size: 12px; padding: 0 5px; }
+}

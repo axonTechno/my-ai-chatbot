@@ -5,7 +5,7 @@
    ========================================================= */
 
 import { store, sortedChats, getChat, deleteChat, togglePin, renameChat, duplicateChat, createChat } from "./state.js";
-import { $, $$, toast, openMenu, confirmDialog, promptDialog, haptic, formatDay } from "./ui.js";
+import { $, $, toast, openMenu, confirmDialog, promptDialog, haptic } from "./ui.js";
 import { setActiveChat, activeChat, exportChat, exportChatJSON, shareChat, getState } from "./chat.js";
 import { queueOutbox, isSignedIn } from "./backend.js";
 
@@ -67,14 +67,6 @@ function historyItem(chat) {
   item.className = "history-item";
   item.dataset.id = chat.id;
   if (chat.id === getState().activeChatId) item.classList.add("active");
-
-  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  icon.setAttribute("class", "hi-icon");
-  icon.setAttribute("aria-hidden", "true");
-  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-  use.setAttribute("href", chat.pinned ? "#i-pin" : "#i-message");
-  icon.appendChild(use);
-  item.appendChild(icon);
 
   const title = document.createElement("span");
   title.className = "hi-title";
@@ -209,17 +201,11 @@ export async function deleteChatFlow(chat) {
   toast("Conversation deleted");
 }
 
-function section(label, iconId, chats, container) {
+function section(label, chats, container) {
   if (!chats.length) return;
   const head = document.createElement("div");
   head.className = "section-label";
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("aria-hidden", "true");
-  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-  use.setAttribute("href", `#${iconId}`);
-  svg.appendChild(use);
-  head.appendChild(svg);
-  head.appendChild(document.createTextNode(label));
+  head.textContent = label;
   container.appendChild(head);
 
   const list = document.createElement("div");
@@ -247,14 +233,14 @@ export function renderHistory() {
   if (empty) empty.classList.add("hidden");
 
   if (term) {
-    section(`Results (${all.length})`, "i-search", all, container);
+    section(`Results (${all.length})`, all, container);
     return;
   }
 
   const pinned = all.filter((c) => c.pinned);
   const recent = all.filter((c) => !c.pinned);
 
-  section("Pinned", "i-pin", pinned, container);
+  section("Pinned", pinned, container);
 
   /* Inline Rename/Delete dialogs appear immediately above Recent Chats. */
   const dialogSlot = document.createElement("div");
@@ -262,16 +248,7 @@ export function renderHistory() {
   dialogSlot.className = "history-dialog-slot hidden";
   container.appendChild(dialogSlot);
 
-  /* group recent chats by day bucket */
-  const groups = new Map();
-  recent.forEach((c) => {
-    const key = formatDay(c.updatedAt);
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(c);
-  });
-  groups.forEach((chats, label) => {
-    section(label, "i-message", chats, container);
-  });
+  section("Recent Chats", recent, container);
 }
 
 export function setSearch(term) {
@@ -294,8 +271,56 @@ export function refreshAccountChip() {
         : "Local mode";
   }
   if (avatar) {
-    avatar.src = store.profile.avatar === "female" ? "./assets/female-avatar.webp" : "./assets/male-avatar.webp";
+    const nameText = (store.profile.name || "").trim();
+    avatar.textContent = store.profile.photo ? "" : (Array.from(nameText)[0] || "G").toLocaleUpperCase();
+    avatar.style.backgroundImage = store.profile.photo ? `url("${store.profile.photo}")` : "";
+    avatar.classList.toggle("has-photo", Boolean(store.profile.photo));
+    avatar.setAttribute("aria-label", store.profile.photo ? "Profile photo" : `${nameText || "Guest"} profile initial`);
   }
+}
+
+let topbarFeedbackTimer = null;
+
+function showTopbarFeedback(message) {
+  const feedback = $("#chatActionFeedback");
+  if (!feedback) return;
+  feedback.textContent = message;
+  feedback.classList.remove("hidden");
+  clearTimeout(topbarFeedbackTimer);
+  topbarFeedbackTimer = setTimeout(() => feedback.classList.add("hidden"), 1000);
+}
+
+async function deleteActiveChatFromTopbar(chat) {
+  const ok = await confirmDialog({
+    title: "Delete conversation?",
+    text: `“${chat.title}” will be permanently deleted from this device. This cannot be undone.`,
+    okLabel: "Delete"
+  });
+  if (!ok) return;
+  deleteChat(chat.id);
+  if (isSignedIn()) queueOutbox({ kind: "delete", chatId: chat.id });
+  const fresh = createChat();
+  setActiveChat(fresh.id);
+  renderHistory();
+  toast("Conversation deleted");
+}
+
+export function openTopbarChatMenu(anchor) {
+  const chat = activeChat() || createChat();
+  if (!activeChat()) setActiveChat(chat.id);
+  openMenu([
+    { label: "Start a new chat", icon: "i-plus", onClick: () => {
+      const fresh = createChat();
+      setActiveChat(fresh.id);
+      $("#messageInput")?.focus();
+    }},
+    { label: chat.pinned ? "Unpin chat" : "Pin chat", icon: "i-pin", onClick: () => {
+      const pinned = togglePin(chat.id);
+      renderHistory();
+      showTopbarFeedback(pinned ? "Pinned" : "Unpinned");
+    }},
+    { label: "Delete chat", icon: "i-trash", danger: true, onClick: () => deleteActiveChatFromTopbar(chat) }
+  ], anchor);
 }
 
 export function initSidebar() {
@@ -315,6 +340,8 @@ export function initSidebar() {
     setSearch("");
     input?.focus();
   });
+
+  $("#chatActionsBtn")?.addEventListener("click", (e) => openTopbarChatMenu(e.currentTarget));
 
   $("#chatMenuBtn")?.addEventListener("click", (e) => {
     const chat = activeChat();
