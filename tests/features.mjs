@@ -203,6 +203,18 @@ check("video is sent through the Worker video_url field", () => {
   if (body.message !== "Summarize this clip") throw new Error("message missing");
 });
 
+check("selected reasoning mode is forwarded to the Worker", () => {
+  const previous = state.store.settings.reasoningMode;
+  for (const mode of ["auto", "deep", "advanced"]) {
+    state.store.settings.reasoningMode = mode;
+    const body = ai.buildRequestBody({ message: "reasoning test", history: [] });
+    if (body.reasoningMode !== mode) {
+      throw new Error(`expected ${mode}, received ${body.reasoningMode}`);
+    }
+  }
+  state.store.settings.reasoningMode = previous;
+});
+
 /* ---------- sync layer (no backend configured) ---------- */
 
 // Isolate tests that verify behavior without a configured backend.
