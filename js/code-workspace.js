@@ -25,8 +25,8 @@ const CODE_MODELS = [
   { id: "auto", label: "AXON Auto", image: "./assets/axon-icon-192.png", brand: "AXON" },
   { id: "gemini-flash", label: "Gemini Flash", image: "https://cdn.simpleicons.org/googlegemini/8E75B2", brand: "Google Gemini" },
   { id: "deepseek", label: "DeepSeek", image: "https://cdn.simpleicons.org/deepseek/4D6BFE", brand: "DeepSeek" },
-  { id: "glm-flash", label: "GLM Flash", image: "https://cdn.simpleicons.org/zhipuai/315EFB", brand: "Z.ai" },
-  { id: "qwen-coder", label: "Qwen Coder", image: "https://cdn.simpleicons.org/alibabacloud/FF6A00", brand: "Alibaba Cloud" }
+  { id: "glm-flash", label: "GLM Flash", image: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg", brand: "Z.ai" },
+  { id: "qwen-coder", label: "Qwen Coder", image: "https://cdn.simpleicons.org/qwen/615CED", brand: "Qwen" }
 ];
 let selectedCodeModel = (() => {
   try { return localStorage.getItem(CODE_MODEL_KEY) || "auto"; }
