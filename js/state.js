@@ -23,6 +23,7 @@ export const DEFAULT_SETTINGS = {
   language: "English",
   textSize: "md",
   responseStyle: "balanced",
+  reasoningMode: "auto",
   enterToSend: true,
   stream: true,
   model: "auto",
