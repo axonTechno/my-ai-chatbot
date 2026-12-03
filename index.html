@@ -135,7 +135,7 @@
 
     <div class="sidebar-section-label">Your profile</div>
     <div class="sidebar-account" id="sidebarAccount">
-      <img id="sidebarAvatar" class="sidebar-avatar" src="./assets/male-avatar.webp" alt="" width="34" height="34">
+      <div id="sidebarAvatar" class="sidebar-avatar" role="img" aria-label="Profile initial">G</div>
       <div class="sidebar-account-text">
         <span id="sidebarName">Guest</span>
         <small id="sidebarEmail">Local mode</small>
@@ -185,9 +185,21 @@
   <!-- ================= MAIN ================= -->
   <main class="main" id="main">
     <header class="topbar">
-      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-        <svg><use href="#i-menu"/></svg>
-      </button>
+      <div class="topbar-left">
+        <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+      <div class="topbar-right">
+        <button class="reasoning-selector" id="reasoningModeBtn" type="button" aria-label="Choose reasoning mode" aria-haspopup="menu">
+          <span id="reasoningModeLabel">AXON Auto</span>
+          <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <button class="icon-btn" id="chatActionsBtn" type="button" aria-label="Chat options" aria-haspopup="menu">
+          <svg><use href="#i-more"/></svg>
+        </button>
+        <span class="topbar-feedback hidden" id="chatActionFeedback" role="status" aria-live="polite"></span>
+      </div>
     </header>
 
     <section class="chat-area" id="chatArea" aria-live="polite" aria-relevant="additions text">
@@ -197,20 +209,6 @@
           <img src="./assets/axon-logo.webp" class="welcome-logo" alt="AXON logo" width="105" height="105">
           <h1 id="welcomeTitle">Hello, how can I help you?</h1>
 
-          <div class="suggestions">
-            <button class="suggestion" data-prompt="Explain something interesting about space.">
-              <svg><use href="#i-sparkles"/></svg><span>Explore space</span>
-            </button>
-            <button class="suggestion" data-prompt="Teach me something new today.">
-              <svg><use href="#i-info"/></svg><span>Learn something new</span>
-            </button>
-            <button class="suggestion" data-prompt="Help me write something creative.">
-              <svg><use href="#i-edit"/></svg><span>Write something</span>
-            </button>
-            <button class="suggestion" id="welcomeVoiceBtn">
-              <svg><use href="#i-mic"/></svg><span>Voice chat</span>
-            </button>
-          </div>
         </div>
 
         <div class="messages hidden" id="messages"></div>
@@ -271,10 +269,18 @@
     </section>
     <form class="code-composer-wrap" id="codeComposerForm">
       <div class="code-composer">
-        <textarea id="codeMessageInput" rows="1" placeholder="Message AXON Code..." aria-label="Message AXON Code"></textarea>
-        <button class="code-send-button" id="codeSendButton" type="submit" aria-label="Send message">
-          <svg aria-hidden="true"><use href="#i-arrow-up"/></svg>
-        </button>
+        <div class="code-composer-model-row">
+          <button class="code-model-button" id="codeModelButton" type="button" aria-label="Choose AXON Code model" aria-haspopup="menu">
+            <span id="codeModelLabel">AXON Auto</span>
+            <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+        </div>
+        <div class="code-composer-input-row">
+          <textarea id="codeMessageInput" rows="1" placeholder="Message AXON Code..." aria-label="Message AXON Code"></textarea>
+          <button class="code-send-button" id="codeSendButton" type="submit" aria-label="Send message">
+            <svg aria-hidden="true"><use href="#i-arrow-up"/></svg>
+          </button>
+        </div>
       </div>
     </form>
   </section>
@@ -436,13 +442,14 @@
     <h2>Your profile</h2>
   </header>
   <div class="page-content profile-editor">
-    <div class="profile-editor-avatar"><img id="accountAvatarImg" class="account-avatar" src="./assets/male-avatar.webp" alt="Your avatar" width="72" height="72"></div>
-    <div class="setting-group profile-field-group">
-      <h3>Choose avatar</h3>
-      <div class="profile-avatars">
-        <button class="avatar-option" data-avatar="male" aria-label="Male avatar"><img src="./assets/male-avatar.webp" alt="Male avatar" width="76" height="76"></button>
-        <button class="avatar-option" data-avatar="female" aria-label="Female avatar"><img src="./assets/female-avatar.webp" alt="Female avatar" width="76" height="76"></button>
+    <div class="profile-editor-avatar">
+      <div class="profile-avatar-wrap">
+        <div id="accountAvatarImg" class="account-avatar" role="img" aria-label="Profile initial">G</div>
+        <button class="profile-photo-edit" id="editProfilePhotoBtn" type="button" aria-label="Change profile photo" title="Change profile photo">
+          <svg aria-hidden="true"><use href="#i-edit"/></svg>
+        </button>
       </div>
+      <input type="file" id="profilePhotoInput" class="hidden" accept="image/*" aria-label="Choose profile photo">
     </div>
     <div class="setting-group profile-field-group">
       <label class="field-label" for="profileNameInput">Your name</label>
