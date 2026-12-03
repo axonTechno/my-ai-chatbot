@@ -194,6 +194,8 @@ export function buildRequestBody({ message, history, images, video, videoFrames,
     message: message || "",
     messages: [{ role: "system", content: buildSystemPrompt() }, ...history],
     language: store.settings.language,
+    // Forward the active selector value so the Worker can apply NVIDIA reasoning_effort.
+    reasoningMode: store.settings.reasoningMode || "auto",
     stream: store.settings.stream !== false,
     system: buildSystemPrompt()
   };
