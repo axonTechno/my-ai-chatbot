@@ -5,7 +5,7 @@
    ========================================================= */
 
 import { store, sortedChats, getChat, deleteChat, togglePin, renameChat, duplicateChat, createChat } from "./state.js";
-import { $, $, toast, openMenu, confirmDialog, promptDialog, haptic } from "./ui.js";
+import { $, toast, openMenu, confirmDialog, promptDialog, haptic } from "./ui.js";
 import { setActiveChat, activeChat, exportChat, exportChatJSON, shareChat, getState } from "./chat.js";
 import { queueOutbox, isSignedIn } from "./backend.js";
 
