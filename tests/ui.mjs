@@ -222,8 +222,10 @@ await checkAsync("AXON Code model selector stores frontend selection and display
   deepseek.click();
   if (localStorage.getItem("axon_code_model_v1") !== "deepseek") throw new Error("model selection was not saved");
   if (document.querySelector("#codeModelLabel").textContent !== "DeepSeek") throw new Error("selected model label did not update");
-  localStorage.setItem("axon_code_model_v1", "auto");
-  document.querySelector("#codeModelLabel").textContent = "AXON Auto";
+  button.click();
+  const autoOption = [...document.querySelectorAll("#actionMenu button")].find((el) => el.textContent.includes("AXON Auto"));
+  if (!autoOption) throw new Error("AXON Auto option missing");
+  autoOption.click();
 });
 
 await checkAsync("topbar chat menu is available on the welcome screen", async () => {
@@ -234,7 +236,8 @@ await checkAsync("topbar chat menu is available on the welcome screen", async ()
   if (!labels.includes("Start a new chat") || !labels.includes("Pin chat") || !labels.includes("Delete chat")) {
     throw new Error("topbar chat actions are incomplete");
   }
-  ui.closeMenu();
+  const menuUi = await mod("js/ui.js");
+  menuUi.closeMenu();
 });
 
 check("search filters history", () => {
