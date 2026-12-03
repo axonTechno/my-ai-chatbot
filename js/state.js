@@ -32,6 +32,7 @@ export const DEFAULT_SETTINGS = {
 export const DEFAULT_PROFILE = {
   name: "",
   avatar: "male",
+  photo: "",
   email: "",
   bio: ""
 };
