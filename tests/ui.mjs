@@ -99,38 +99,36 @@ check("account page opens", () => {
 
 /* ---------- settings persistence ---------- */
 const state = await mod("js/state.js");
-await checkAsync("account avatar selection previews and saves both choices", async () => {
+await checkAsync("profile initials replace preset avatars and photo picker opens", async () => {
   const account = await mod("js/account.js");
-  const original = state.store.profile.avatar;
-  const profileKey = "axon_profile";
-  const female = document.querySelector('[data-avatar="female"]');
-  const male = document.querySelector('[data-avatar="male"]');
-
-  state.store.profile.avatar = "male";
+  const sidebarProfile = await mod("js/sidebar.js");
+  const originalName = state.store.profile.name;
+  const originalPhoto = state.store.profile.photo || "";
+  state.store.profile.name = "Rachit";
+  state.store.profile.photo = "";
   state.persistProfile();
   account.paintAccount();
-  female.click();
-  if (!female.classList.contains("active")) throw new Error("female avatar was not selected");
-  if (male.classList.contains("active")) throw new Error("male avatar remained selected");
-  if (!document.querySelector("#accountAvatarImg").src.endsWith("female-avatar.webp")) {
-    throw new Error("female avatar preview did not update");
+  sidebarProfile.refreshAccountChip();
+
+  const profileAvatar = document.querySelector("#accountAvatarImg");
+  const sidebarAvatar = document.querySelector("#sidebarAvatar");
+  if (profileAvatar.textContent !== "R") throw new Error("profile initial did not use the saved name");
+  if (sidebarAvatar.textContent !== "R") throw new Error("sidebar initial did not match the profile");
+  if (document.querySelector("[data-avatar]") || document.querySelector(".profile-avatars")) {
+    throw new Error("preset avatar controls are still present");
   }
+  const picker = document.querySelector("#profilePhotoInput");
+  if (!picker || picker.accept !== "image/*") throw new Error("gallery image picker is missing");
+  let pickerOpened = false;
+  picker.addEventListener("click", () => { pickerOpened = true; }, { once: true });
+  document.querySelector("#editProfilePhotoBtn").click();
+  if (!pickerOpened) throw new Error("edit-photo control did not open the gallery picker");
 
-  document.querySelector("#saveProfileBtn").click();
-  await new Promise((resolve) => setTimeout(resolve, 10));
-  if (state.store.profile.avatar !== "female") throw new Error("female avatar was not saved to profile state");
-  const savedFemale = JSON.parse(localStorage.getItem(profileKey) || "{}");
-  if (savedFemale.avatar !== "female") throw new Error("female avatar was not persisted");
-
-  male.click();
-  if (!male.classList.contains("active")) throw new Error("male avatar could not be selected");
-  document.querySelector("#saveProfileBtn").click();
-  await new Promise((resolve) => setTimeout(resolve, 10));
-  if (state.store.profile.avatar !== "male") throw new Error("male avatar could not be saved");
-
-  state.store.profile.avatar = original === "female" ? "female" : "male";
+  state.store.profile.name = originalName;
+  state.store.profile.photo = originalPhoto;
   state.persistProfile();
   account.paintAccount();
+  sidebarProfile.refreshAccountChip();
 });
 
 
@@ -178,6 +176,65 @@ check("sidebar opens and closes", () => {
   if (!sidebar.isSidebarOpen()) throw new Error("did not open");
   sidebar.closeSidebar();
   if (sidebar.isSidebarOpen()) throw new Error("did not close");
+});
+
+check("recent history has one date-free section and no chat glyphs", () => {
+  const oldChat = state.createChat("Older conversation");
+  oldChat.updatedAt = Date.now() - 45 * 86400000;
+  const freshChat = state.createChat("Latest conversation");
+  freshChat.updatedAt = Date.now();
+  state.persistChats();
+  sidebar.renderHistory();
+  const labels = [...document.querySelectorAll("#historyList .section-label")].map((el) => el.textContent.trim());
+  if (labels.filter((label) => label === "Recent Chats").length !== 1) throw new Error("Recent Chats section is not singular");
+  if (labels.some((label) => ["Today", "Yesterday", "Previous 7 days", "Previous 30 days"].includes(label))) {
+    throw new Error("date-group headings are still present");
+  }
+  if (document.querySelector("#historyList .hi-icon")) throw new Error("chat glyph still appears before a title");
+  state.deleteChat(oldChat.id);
+  state.deleteChat(freshChat.id);
+  sidebar.renderHistory();
+});
+
+await checkAsync("reasoning selector updates the saved response mode", async () => {
+  const ai = await mod("js/ai.js");
+  const button = document.querySelector("#reasoningModeBtn");
+  if (!button) throw new Error("reasoning selector missing");
+  button.click();
+  const option = [...document.querySelectorAll("#actionMenu button")].find((el) => el.textContent.trim() === "Deep Thinking");
+  if (!option) throw new Error("Deep Thinking option missing");
+  option.click();
+  if (state.store.settings.reasoningMode !== "deep") throw new Error("reasoning mode was not saved");
+  if (!ai.buildSystemPrompt().includes("multi-step problem solving")) throw new Error("reasoning mode does not affect the system prompt");
+  state.store.settings.reasoningMode = "auto";
+  state.persistSettings();
+  document.querySelector("#reasoningModeLabel").textContent = "AXON Auto";
+});
+
+await checkAsync("AXON Code model selector stores frontend selection and displays brand logos", async () => {
+  const button = document.querySelector("#codeModelButton");
+  if (!button) throw new Error("AXON Code model selector missing");
+  button.click();
+  const options = [...document.querySelectorAll("#actionMenu button")];
+  const deepseek = options.find((el) => el.textContent.includes("DeepSeek"));
+  if (!deepseek) throw new Error("DeepSeek option missing");
+  if (!deepseek.querySelector("img.menu-brand-logo")) throw new Error("provider logo missing");
+  deepseek.click();
+  if (localStorage.getItem("axon_code_model_v1") !== "deepseek") throw new Error("model selection was not saved");
+  if (document.querySelector("#codeModelLabel").textContent !== "DeepSeek") throw new Error("selected model label did not update");
+  localStorage.setItem("axon_code_model_v1", "auto");
+  document.querySelector("#codeModelLabel").textContent = "AXON Auto";
+});
+
+await checkAsync("topbar chat menu is available on the welcome screen", async () => {
+  const button = document.querySelector("#chatActionsBtn");
+  if (!button) throw new Error("topbar chat menu button missing");
+  button.click();
+  const labels = [...document.querySelectorAll("#actionMenu button")].map((el) => el.textContent.trim());
+  if (!labels.includes("Start a new chat") || !labels.includes("Pin chat") || !labels.includes("Delete chat")) {
+    throw new Error("topbar chat actions are incomplete");
+  }
+  ui.closeMenu();
 });
 
 check("search filters history", () => {
