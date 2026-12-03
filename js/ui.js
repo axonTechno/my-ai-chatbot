@@ -84,9 +84,33 @@ export function openMenu(items, anchor) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.setAttribute("role", "menuitem");
-    if (item.danger) btn.className = "danger";
-    btn.innerHTML = `${item.icon ? `<svg aria-hidden="true"><use href="#${item.icon}"/></svg>` : ""}<span></span>`;
-    btn.querySelector("span").textContent = item.label;
+    if (item.danger) btn.classList.add("danger");
+    if (item.selected) btn.classList.add("selected");
+    if (item.image) {
+      const img = document.createElement("img");
+      img.className = "menu-brand-logo";
+      img.src = item.image;
+      img.alt = item.imageAlt || "";
+      img.addEventListener("error", () => { img.hidden = true; });
+      btn.appendChild(img);
+    } else if (item.icon) {
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", "#" + item.icon);
+      icon.appendChild(use);
+      btn.appendChild(icon);
+    }
+    const label = document.createElement("span");
+    label.className = "menu-item-label";
+    label.textContent = item.label;
+    btn.appendChild(label);
+    if (item.selected) {
+      const check = document.createElement("span");
+      check.className = "menu-selected-check";
+      check.textContent = "✓";
+      btn.appendChild(check);
+    }
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       closeMenu();
