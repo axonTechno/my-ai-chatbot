@@ -49,6 +49,7 @@ function paint({ preserveAvatarDraft = false } = {}) {
     img.classList.toggle("has-photo", Boolean(store.profile.photo));
     img.setAttribute("aria-label", store.profile.photo ? "Profile photo" : `${nameText || "Guest"} profile initial`);
   }
+  $("#removeProfilePhotoBtn")?.classList.toggle("hidden", !store.profile.photo);
   const nameEl = $("#accountName");
   if (nameEl) nameEl.textContent = store.profile.name || "Guest";
   const emailEl = $("#accountEmail");
@@ -155,6 +156,15 @@ async function doLogout() {
 
 export function initAccount() {
   $("#editProfilePhotoBtn")?.addEventListener("click", () => $("#profilePhotoInput")?.click());
+  $("#removeProfilePhotoBtn")?.addEventListener("click", () => {
+    store.profile.photo = "";
+    persistProfile();
+    refreshAccountChip();
+    renderMessages();
+    document.dispatchEvent(new CustomEvent("axon:profile-changed"));
+    paint();
+    toast("Profile photo removed");
+  });
   $("#profilePhotoInput")?.addEventListener("change", async (event) => {
     const file = event.target.files && event.target.files[0];
     event.target.value = "";
