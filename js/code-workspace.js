@@ -20,7 +20,41 @@ let controller = null;
 let activeAssistantId = null;
 let conversationVisible = false;
 
+const CODE_MODEL_KEY = "axon_code_model_v1";
+const CODE_MODELS = [
+  { id: "auto", label: "AXON Auto", image: "./assets/axon-icon-192.png", brand: "AXON" },
+  { id: "gemini-flash", label: "Gemini Flash", image: "https://cdn.simpleicons.org/googlegemini/8E75B2", brand: "Google Gemini" },
+  { id: "deepseek", label: "DeepSeek", image: "https://cdn.simpleicons.org/deepseek/4D6BFE", brand: "DeepSeek" },
+  { id: "glm-flash", label: "GLM Flash", image: "https://cdn.simpleicons.org/zhipuai/315EFB", brand: "Z.ai" },
+  { id: "qwen-coder", label: "Qwen Coder", image: "https://cdn.simpleicons.org/alibabacloud/FF6A00", brand: "Alibaba Cloud" }
+];
+let selectedCodeModel = (() => {
+  try { return localStorage.getItem(CODE_MODEL_KEY) || "auto"; }
+  catch { return "auto"; }
+})();
+
 const $ = (selector) => document.querySelector(selector);
+
+function paintCodeModel() {
+  const model = CODE_MODELS.find((item) => item.id === selectedCodeModel) || CODE_MODELS[0];
+  const label = $("#codeModelLabel");
+  if (label) label.textContent = model.label;
+}
+
+function openCodeModelMenu(anchor) {
+  openMenu(CODE_MODELS.map((model) => ({
+    label: model.label,
+    image: model.image,
+    imageAlt: model.brand,
+    selected: model.id === selectedCodeModel,
+    onClick: () => {
+      selectedCodeModel = model.id;
+      try { localStorage.setItem(CODE_MODEL_KEY, selectedCodeModel); } catch {}
+      paintCodeModel();
+      toast("Model selected. Provider connection will be added later.");
+    }
+  })), anchor);
+}
 
 function loadMessages() {
   try {
@@ -238,7 +272,9 @@ function closeCodeWorkspace() {
 export function initCodeWorkspace() {
   loadMessages();
   render();
+  paintCodeModel();
 
+  $("#codeModelButton")?.addEventListener("click", (event) => openCodeModelMenu(event.currentTarget));
   $("#axonCodeBtn")?.addEventListener("click", openCodeWorkspace);
 
   $("#codeMenuBtn")?.addEventListener("click", () => {
