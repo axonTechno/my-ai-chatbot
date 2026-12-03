@@ -10,8 +10,6 @@ import { isSignedIn, backendConfigured, queueOutbox, pushProfile, session } from
 import { signOut, openAuthPage, restoreFromCloud, syncNow } from "./auth.js";
 import { renderMessages } from "./chat.js";
 
-let avatarDraft = "male";
-
 function paintSync() {
   const badge = $("#syncBadge");
   const detail = $("#syncDetail");
@@ -43,24 +41,20 @@ function paintSync() {
 }
 
 function paint({ preserveAvatarDraft = false } = {}) {
-  const savedAvatar = store.profile.avatar === "female" ? "female" : "male";
-  const avatar = preserveAvatarDraft && (avatarDraft === "female" || avatarDraft === "male")
-    ? avatarDraft
-    : savedAvatar;
-  if (!preserveAvatarDraft) avatarDraft = savedAvatar;
   const img = $("#accountAvatarImg");
-  if (img) img.src = avatar === "female" ? "./assets/female-avatar.webp" : "./assets/male-avatar.webp";
+  if (img) {
+    const nameText = (store.profile.name || "").trim();
+    img.textContent = store.profile.photo ? "" : (Array.from(nameText)[0] || "G").toLocaleUpperCase();
+    img.style.backgroundImage = store.profile.photo ? `url("${store.profile.photo}")` : "";
+    img.classList.toggle("has-photo", Boolean(store.profile.photo));
+    img.setAttribute("aria-label", store.profile.photo ? "Profile photo" : `${nameText || "Guest"} profile initial`);
+  }
   const nameEl = $("#accountName");
   if (nameEl) nameEl.textContent = store.profile.name || "Guest";
   const emailEl = $("#accountEmail");
   if (emailEl) {
     emailEl.textContent = store.profile.email || (isSignedIn() ? store.session.email : "Not signed in");
   }
-
-  $$("[data-avatar]").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.avatar === avatar);
-    btn.setAttribute("aria-pressed", String(btn.dataset.avatar === avatar));
-  });
 
   const nameInput = $("#profileNameInput");
   if (nameInput) nameInput.value = store.profile.name || "";
@@ -121,7 +115,6 @@ async function saveProfile() {
   const nameInput = $("#profileNameInput");
   const name = (nameInput?.value || "").trim().slice(0, 60);
   store.profile.name = name;
-  store.profile.avatar = avatarDraft;
   store.profile.bio = ($("#profileBioInput")?.value || "").trim().slice(0, 240);
   persistProfile();
   refreshAccountChip();
@@ -130,7 +123,8 @@ async function saveProfile() {
 
   if (isSignedIn()) {
     try {
-      await pushProfile(store.profile);
+      const profileForSync = { name: store.profile.name, avatar: store.profile.avatar, email: store.profile.email, bio: store.profile.bio };
+      await pushProfile(profileForSync);
       toast("Saved and synced", "ok");
     } catch (e) {
       queueOutbox({ kind: "profile" });
@@ -160,11 +154,47 @@ async function doLogout() {
 }
 
 export function initAccount() {
-  $("[data-avatar]") && $$("[data-avatar]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      avatarDraft = btn.dataset.avatar === "female" ? "female" : "male";
-      paint({ preserveAvatarDraft: true });
-    });
+  $("#editProfilePhotoBtn")?.addEventListener("click", () => $("#profilePhotoInput")?.click());
+  $("#profilePhotoInput")?.addEventListener("change", async (event) => {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) { toast("Choose an image file.", "error"); return; }
+    if (file.size > 10 * 1024 * 1024) { toast("Choose an image smaller than 10 MB.", "error"); return; }
+    try {
+      const source = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Could not read this image."));
+        reader.readAsDataURL(file);
+      });
+      const compressed = await new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => {
+          const scale = Math.min(1, 512 / Math.max(image.naturalWidth, image.naturalHeight));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+          const context = canvas.getContext("2d");
+          if (!context) { reject(new Error("Image editing is not supported.")); return; }
+          context.fillStyle = "#ffffff";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", 0.82));
+        };
+        image.onerror = () => reject(new Error("Could not open this image."));
+        image.src = source;
+      });
+      store.profile.photo = compressed;
+      persistProfile();
+      refreshAccountChip();
+      renderMessages();
+      document.dispatchEvent(new CustomEvent("axon:profile-changed"));
+      paint();
+      toast("Profile photo updated");
+    } catch (error) {
+      toast(error.message || "Could not update profile photo.", "error");
+    }
   });
 
   $("#saveProfileBtn")?.addEventListener("click", saveProfile);
