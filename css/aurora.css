@@ -1064,3 +1064,22 @@ body.dark .msg-error .btn.ghost {
     pointer-events: auto !important;
   }
 }
+
+/* ChatGPT-like lightweight reading typography for conversation messages. */
+.msg-body {
+  font-size: 16px;
+  font-weight: 400 !important;
+  line-height: 1.68;
+  letter-spacing: -0.01em;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.msg-body strong,
+.msg-body b {
+  font-weight: 600 !important;
+}
+.msg.user .msg-body {
+  font-weight: 400 !important;
+  letter-spacing: -0.01em;
+}
