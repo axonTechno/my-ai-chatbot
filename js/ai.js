@@ -146,9 +146,14 @@ export function extractError(data) {
 /* ---------- request body ---------- */
 
 export function buildSystemPrompt() {
-  const { language, responseStyle } = store.settings;
+  const { language, responseStyle, reasoningMode = "auto" } = store.settings;
   const name = store.profile.name ? store.profile.name.trim() : "";
   const style = RESPONSE_STYLES[responseStyle] || RESPONSE_STYLES.balanced;
+  const reasoningInstruction = reasoningMode === "deep"
+    ? "Use careful multi-step problem solving internally; verify important assumptions and calculations, then present a clear concise explanation without exposing private chain-of-thought."
+    : reasoningMode === "advanced"
+      ? "Prioritize rigorous reasoning, edge-case checking, trade-off analysis, and accurate structured solutions. Present conclusions and a brief rationale, not private chain-of-thought."
+      : "";
   const now = new Date();
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   const localDateTime = now.toLocaleString("en-GB", {
@@ -161,6 +166,7 @@ export function buildSystemPrompt() {
     `CURRENT REAL-TIME CONTEXT: Local date and time: ${localDateTime}. Timezone: ${timeZone}. Current local year: ${now.getFullYear()}. UTC timestamp: ${now.toISOString()}. Treat this timestamp as authoritative. Never assume the year is 2024 or use an outdated fixed date. For changing facts, do not pretend this timestamp gives you live news or internet access.`,
     `Always reply in ${language}.`,
     style,
+    reasoningInstruction,
     "Use Markdown for structure: short paragraphs, bullet lists, headings when useful, and fenced code blocks with a language tag for code.",
     name ? `The user's name is ${name}. Address them naturally when appropriate.` : "",
     "If you are unsure, say so instead of inventing facts."
