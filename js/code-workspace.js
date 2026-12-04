@@ -123,6 +123,29 @@ function render(forceScroll = false) {
         body.appendChild(thinking);
       }
       node.appendChild(body);
+      if (message.modelInfo) {
+        const modelInfo = message.modelInfo;
+        const model = CODE_MODELS.find((item) =>
+          item.id === modelInfo.requested ||
+          (item.id === "auto" && String(modelInfo.model || "").includes("nemotron")) ||
+          (item.id === "glm-4.7-flash" && String(modelInfo.model || "").includes("glm-4.7")) ||
+          (item.id === "gemini-3.8-flash" && String(modelInfo.model || "").includes("gemini")) ||
+          (item.id === "qwen3-coder-next" && String(modelInfo.model || "").includes("qwen"))
+        );
+        if (model) {
+          const attribution = document.createElement("div");
+          attribution.className = "code-model-attribution";
+          const logo = document.createElement("img");
+          logo.src = model.image;
+          logo.alt = "";
+          logo.loading = "lazy";
+          logo.onerror = () => { logo.hidden = true; };
+          const label = document.createElement("span");
+          label.textContent = model.label;
+          attribution.append(logo, label);
+          node.appendChild(attribution);
+        }
+      }
       if (message.content && !message.pending && !message.error && !busy) {
         const actions = document.createElement("div");
         actions.className = "code-ai-actions";
@@ -224,6 +247,17 @@ async function requestAssistant(text, assistant) {
     const result = await sendChat({
       message: text, history, model: selectedCodeModel, signal: controller.signal,
       allowFallback: false,
+      onMeta: (meta) => {
+        if (meta?.model) {
+          assistant.modelInfo = {
+            model: meta.model,
+            requested: meta.modelRequested || (selectedCodeModel !== "auto" ? selectedCodeModel : null),
+            provider: meta.provider || null
+          };
+          saveMessages();
+          render();
+        }
+      },
       onDelta: (chunk) => {
         assistant.pending = false;
         assistant.content += chunk;
