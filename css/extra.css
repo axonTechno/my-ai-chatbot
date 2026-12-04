@@ -729,6 +729,15 @@ body.dark .history-item.active { background: #292a2d !important; }
   font-size: 12.5px;
 }
 .code-model-button:hover { background: var(--surface-2); }
+.code-model-logo {
+  display: block;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.code-model-logo[hidden] { display: none; }
 .code-model-button svg { width: 14px; height: 14px; color: var(--muted); }
 .code-composer-input-row {
   display: flex;
