@@ -79,21 +79,23 @@ check("settings page opens and closes", () => {
   if (visible("#settingsPage")) throw new Error("settings did not close");
 });
 
-check("about page opens", () => {
-  document.querySelector("#aboutBtn").click();
+check("about page opens from settings directory", () => {
+  document.querySelector("#settingsBtn").click();
+  document.querySelector('[data-settings-category="About AXON"]').click();
   if (!visible("#aboutPage")) throw new Error("about did not open");
   settings.closeAllPages();
 });
 
-check("help page opens from settings", () => {
-  document.querySelector("#helpBtn").click();
+check("help page opens from settings directory", () => {
+  document.querySelector("#settingsBtn").click();
+  document.querySelector('[data-settings-category="Help & issues"]').click();
   if (!visible("#helpPage")) throw new Error("help did not open");
   settings.closeAllPages();
 });
 
-check("account page opens", () => {
+check("account access page opens", () => {
   document.querySelector("#accountBtn").click();
-  if (!visible("#accountPage")) throw new Error("account did not open");
+  if (!visible("#accountAccessPage")) throw new Error("account access did not open");
   settings.closeAllPages();
 });
 
