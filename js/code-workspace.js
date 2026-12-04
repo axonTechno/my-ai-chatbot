@@ -57,7 +57,7 @@ function openCodeModelMenu(anchor) {
       selectedCodeModel = model.id;
       try { localStorage.setItem(CODE_MODEL_KEY, selectedCodeModel); } catch {}
       paintCodeModel();
-      toast("Model selected");
+      toast(model.id === "auto" ? "AXON Auto selected" : "Model selected. Provider availability depends on Worker configuration.");
     }
   })), anchor);
 }
