@@ -8,7 +8,7 @@ import { loadAll, store, persistChats, persistSettings, flushSaveChats, createCh
 import { migrateLegacyImages } from "./image-store.js";
 import { initGallery } from "./gallery.js";
 import { initImageGenerator } from "./image-generator.js";
-import { $, toast, copyText, closeMenu, closeImageViewer, openMenu } from "./ui.js";
+import { $, $, toast, copyText, closeMenu, closeImageViewer, openMenu } from "./ui.js";
 import {
   initChatComposer,
   renderMessages,
