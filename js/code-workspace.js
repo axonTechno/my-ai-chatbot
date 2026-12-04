@@ -23,10 +23,9 @@ let conversationVisible = false;
 const CODE_MODEL_KEY = "axon_code_model_v1";
 const CODE_MODELS = [
   { id: "auto", label: "AXON Auto", image: "./assets/axon-icon-192.png", brand: "AXON" },
-  { id: "gemini-flash", label: "Gemini Flash", image: "https://cdn.simpleicons.org/googlegemini/8E75B2", brand: "Google Gemini" },
-  { id: "deepseek", label: "DeepSeek", image: "https://cdn.simpleicons.org/deepseek/4D6BFE", brand: "DeepSeek" },
-  { id: "glm-flash", label: "GLM Flash", image: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg", brand: "Z.ai" },
-  { id: "qwen-coder", label: "Qwen Coder", image: "https://cdn.simpleicons.org/qwen/615CED", brand: "Qwen" }
+  { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash", image: "https://cdn.simpleicons.org/googlegemini/8E75B2", brand: "Google Gemini" },
+  { id: "glm-4.7-flash", label: "GLM-4.7 Flash", image: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg", brand: "Z.ai" },
+  { id: "qwen3-coder-next", label: "Qwen3-Coder-Next", image: "https://cdn.simpleicons.org/qwen/615CED", brand: "Qwen" }
 ];
 let selectedCodeModel = (() => {
   try { return localStorage.getItem(CODE_MODEL_KEY) || "auto"; }
