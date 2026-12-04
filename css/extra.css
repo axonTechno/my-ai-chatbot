@@ -756,3 +756,27 @@ body.dark .history-item.active { background: #292a2d !important; }
   .topbar-right { gap: 2px; }
   .reasoning-selector { font-size: 12px; padding: 0 5px; }
 }
+
+
+/* Compact provider attribution beneath AXON Code assistant replies. */
+.code-model-attribution {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  color: var(--muted, #888);
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 400;
+}
+.code-model-attribution img {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  object-fit: contain;
+  opacity: .78;
+}
+.code-model-attribution img[hidden] {
+  display: none;
+}
