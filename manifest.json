@@ -2,17 +2,24 @@
   "name": "AXON AI — Personal Assistant",
   "short_name": "AXON",
   "description": "Your personal AI assistant. Chat, attach images, and talk with AXON.",
-  "id": "/",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["productivity", "utilities"],
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "./assets/axon-icon-192.png",
@@ -32,7 +39,14 @@
       "name": "New chat",
       "short_name": "New chat",
       "url": "./?new=1",
-      "icons": [{ "src": "./assets/axon-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "./assets/axon-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }
