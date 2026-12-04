@@ -345,7 +345,7 @@ export function initCodeWorkspace() {
 
   // Any normal navigation or recent-chat selection exits the isolated code view.
   document.addEventListener("click", (event) => {
-    const target = event.target instanceof Element ? event.target : null;
+    const target = event.target?.nodeType === 1 ? event.target : event.target?.parentElement || null;
     if (!target || target.closest("#axonCodeBtn") || target.closest("#codeMenuBtn")) return;
     if (target.closest("#sidebar") || target.closest("[data-back]")) closeCodeWorkspace();
   }, true);
