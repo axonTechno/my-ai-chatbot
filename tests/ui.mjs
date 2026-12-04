@@ -216,12 +216,12 @@ await checkAsync("AXON Code model selector stores frontend selection and display
   if (!button) throw new Error("AXON Code model selector missing");
   button.click();
   const options = [...document.querySelectorAll("#actionMenu button")];
-  const deepseek = options.find((el) => el.textContent.includes("DeepSeek"));
-  if (!deepseek) throw new Error("DeepSeek option missing");
-  if (!deepseek.querySelector("img.menu-brand-logo")) throw new Error("provider logo missing");
-  deepseek.click();
-  if (localStorage.getItem("axon_code_model_v1") !== "deepseek") throw new Error("model selection was not saved");
-  if (document.querySelector("#codeModelLabel").textContent !== "DeepSeek") throw new Error("selected model label did not update");
+  const glm = options.find((el) => el.textContent.includes("GLM-4.7 Flash"));
+  if (!glm) throw new Error("GLM-4.7 Flash option missing");
+  if (!glm.querySelector("img.menu-brand-logo")) throw new Error("provider logo missing");
+  glm.click();
+  if (localStorage.getItem("axon_code_model_v1") !== "glm-4.7-flash") throw new Error("model selection was not saved");
+  if (document.querySelector("#codeModelLabel").textContent !== "GLM-4.7 Flash") throw new Error("selected model label did not update");
   button.click();
   const autoOption = [...document.querySelectorAll("#actionMenu button")].find((el) => el.textContent.includes("AXON Auto"));
   if (!autoOption) throw new Error("AXON Auto option missing");
