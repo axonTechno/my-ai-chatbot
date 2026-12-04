@@ -428,8 +428,8 @@ function candidateModels(primary) {
  * Send a chat request.
  * @returns {Promise<{text:string, model:string, attempts:Array}>}
  */
-export async function sendChat({ message, history, images, video, videoFrames, signal, onDelta, onMeta, allowFallback = true }) {
-  const primary = store.settings.model || "auto";
+export async function sendChat({ message, history, images, video, videoFrames, model: requestedModel, signal, onDelta, onMeta, allowFallback = true }) {
+  const primary = requestedModel || store.settings.model || "auto";
   const models = allowFallback ? candidateModels(primary) : [primary];
   const attempts = [];
   let lastError = null;
