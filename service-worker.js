@@ -6,7 +6,7 @@
    • Never caches AI requests
    ========================================================= */
 
-const VERSION = "axon-v2.1.8";
+const VERSION = "axon-v2.1.9";
 const CACHE_NAME = `axon-${VERSION}`;
 
 const APP_SHELL = [
@@ -40,9 +40,7 @@ const APP_SHELL = [
   "./js/voice.js",
   "./js/pwa.js",
   "./js/share.js",
-  "./assets/axon-icon-192.png",
-  "./assets/axon-icon-512.png",
-  "./AXON-updated-logo.png",
+  "./axon_newlogo.png",
   "./assets/male-avatar.webp",
   "./assets/female-avatar.webp"
 ];

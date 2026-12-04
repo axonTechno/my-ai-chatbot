@@ -15,26 +15,26 @@
   "categories": ["productivity", "utilities"],
   "icons": [
     {
-      "src": "./assets/axon-icon-192.png",
-      "sizes": "192x192",
+      "src": "./axon_newlogo.png",
+      "sizes": "any",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/axon-icon-512.png",
-      "sizes": "512x512",
+      "src": "./axon_newlogo.png",
+      "sizes": "any",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/axon-icon-192.png",
-      "sizes": "192x192",
+      "src": "./axon_newlogo.png",
+      "sizes": "any",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "./assets/axon-icon-512.png",
-      "sizes": "512x512",
+      "src": "./axon_newlogo.png",
+      "sizes": "any",
       "type": "image/png",
       "purpose": "maskable"
     }
@@ -44,7 +44,7 @@
       "name": "New chat",
       "short_name": "New chat",
       "url": "./?new=1",
-      "icons": [{ "src": "./assets/axon-icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./axon_newlogo.png", "sizes": "any" }]
     }
   ]
 }
