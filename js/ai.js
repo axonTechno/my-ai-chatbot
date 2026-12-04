@@ -304,7 +304,7 @@ async function attempt({ body, model, signal, onDelta, onMeta }) {
         detail: raw.slice(0, 300)
       });
     }
-    if (onMeta && data.model) onMeta({ model: data.model });
+    if (onMeta && data.model) onMeta({ model: data.model, modelRequested: data.modelRequested, provider: data.provider, modelFallback: data.modelFallback });
     if (onDelta) onDelta(text);
     return { text, model: data.model || model };
   }
@@ -333,7 +333,7 @@ async function attempt({ body, model, signal, onDelta, onMeta }) {
       streamError = errText;
       return;
     }
-    if (onMeta && data && data.model) onMeta({ model: data.model });
+    if (onMeta && data && data.model) onMeta({ model: data.model, modelRequested: data.modelRequested, provider: data.provider, modelFallback: data.modelFallback });
     const piece = extractText(data);
     if (piece) {
       acc += piece;
