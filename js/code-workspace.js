@@ -57,7 +57,7 @@ function openCodeModelMenu(anchor) {
       selectedCodeModel = model.id;
       try { localStorage.setItem(CODE_MODEL_KEY, selectedCodeModel); } catch {}
       paintCodeModel();
-      toast("Model selected. Provider connection will be added later.");
+      toast("Model selected");
     }
   })), anchor);
 }
@@ -222,7 +222,8 @@ async function requestAssistant(text, assistant) {
       ...messages.filter(m => m.id !== assistant.id).map(({ role, content }) => ({ role, content }))
     ];
     const result = await sendChat({
-      message: text, history, signal: controller.signal,
+      message: text, history, model: selectedCodeModel, signal: controller.signal,
+      allowFallback: false,
       onDelta: (chunk) => {
         assistant.pending = false;
         assistant.content += chunk;
