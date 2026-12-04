@@ -38,6 +38,13 @@ function paintCodeModel() {
   const model = CODE_MODELS.find((item) => item.id === selectedCodeModel) || CODE_MODELS[0];
   const label = $("#codeModelLabel");
   if (label) label.textContent = model.label;
+  const logo = $("#codeModelLogo");
+  if (logo) {
+    logo.src = model.image;
+    logo.alt = model.brand + " logo";
+    logo.hidden = false;
+    logo.onerror = () => { logo.hidden = true; };
+  }
 }
 
 function openCodeModelMenu(anchor) {
