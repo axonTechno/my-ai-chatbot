@@ -20,7 +20,7 @@ import {
   flushOfflineQueue
 } from "./chat.js";
 import { initSidebar, renderHistory, refreshAccountChip, closeSidebar, updateTopbarTitle } from "./sidebar.js";
-import { initSettings, applyTheme, applyTextSize, closeAllPages } from "./settings.js";
+import { initSettings, applyTheme, closeAllPages } from "./settings.js";
 import { initAccount, openAccountPage } from "./account.js";
 import { initAuth, openAuthPage } from "./auth.js";
 import { initVoice } from "./voice.js";
@@ -57,7 +57,6 @@ async function boot() {
   }
 
   applyTheme();
-  applyTextSize();
 
   initSidebar();
   initCodeWorkspace();
