@@ -565,7 +565,7 @@ body.dark .brand {
 .code-welcome {
   position: relative;
   isolation: isolate;
-  transform: translateY(30px);
+  transform: translateY(-14px);
   font-size: clamp(20px, 4.8vw, 22px);
   gap: 13px;
   animation: codeWelcomeIn .42s cubic-bezier(.2,.75,.25,1) both;
@@ -609,8 +609,8 @@ body.dark .brand {
   animation: codeMessageIn .22s cubic-bezier(.2,.75,.25,1) both;
 }
 @keyframes codeWelcomeIn {
-  from { opacity: 0; transform: translateY(39px); }
-  to { opacity: 1; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(-14px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .code-welcome, .code-user-bubble, .code-composer { animation: none; transition: none; }
