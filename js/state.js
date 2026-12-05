@@ -21,7 +21,6 @@ const K = {
 export const DEFAULT_SETTINGS = {
   theme: "light",
   language: "English",
-  textSize: "md",
   responseStyle: "balanced",
   reasoningMode: "auto",
   enterToSend: true,
