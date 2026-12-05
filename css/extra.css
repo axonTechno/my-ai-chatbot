@@ -1051,7 +1051,7 @@ body.dark .history-item.active { background: #292a2d !important; }
 /* Restore AXON original lightweight sans-serif reply typography.
    Text-size preferences apply to both chat workspaces. */
 body[data-text-size="sm"] { --chat-font: 15px !important; }
-body[data-text-size="md"] { --chat-font: 16px !important; }
+body[data-text-size="md"] { --chat-font: 17.5px !important; }
 body[data-text-size="lg"] { --chat-font: 19px !important; }
 body[data-text-size="xl"] { --chat-font: 22px !important; }
 
@@ -1059,7 +1059,7 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.assistant,
 .code-message.assistant .msg-body {
   font-family: var(--axon-reply-font) !important;
-  font-size: var(--chat-font, 16px) !important;
+  font-size: var(--chat-font, 17.5px) !important;
   font-weight: 400 !important;
   line-height: 1.65;
 }
@@ -1129,4 +1129,14 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
   font-family: var(--axon-reply-font) !important;
   font-weight: 350 !important;
   font-variation-settings: "wght" 350;
+}
+
+
+/* Default readable size: 17.5px for both assistant and user messages. */
+.msg.user .msg-body,
+.msg.user .msg-body *,
+.code-message.user,
+.code-message.user *,
+.code-message.user .code-user-content {
+  font-size: var(--chat-font, 17.5px) !important;
 }
