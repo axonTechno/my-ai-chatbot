@@ -402,9 +402,19 @@ body.dark .brand {
   overscroll-behavior: contain;
   padding: 68px 16px 18px;
   scroll-behavior: smooth;
-  /* Match main chat's soft fade without fading the fixed composer. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 72px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 72px), transparent 100%);
+  position: relative;
+}
+.code-chat-area::after {
+  content: "";
+  display: block;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  height: 88px;
+  margin-top: -88px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0%, var(--bg) 100%);
 }
 .code-welcome {
   min-height: calc(100% - 8px);
