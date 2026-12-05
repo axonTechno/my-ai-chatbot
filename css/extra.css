@@ -1085,7 +1085,7 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.assistant *,
 .code-message.assistant .msg-body,
 .code-message.assistant .msg-body * {
-  font-weight: 350 !important;
+  font-weight: 365 !important;
 }
 
 
@@ -1100,8 +1100,8 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.assistant .msg-body,
 .code-message.assistant .msg-body * {
   font-family: var(--axon-reply-font) !important;
-  font-weight: 350 !important;
-  font-variation-settings: "wght" 350;
+  font-weight: 365 !important;
+  font-variation-settings: "wght" 365;
 }
 .msg.assistant .msg-body,
 .msg.assistant .msg-body .md,
@@ -1127,8 +1127,8 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.user .code-user-bubble,
 .code-message.user .code-user-content {
   font-family: var(--axon-reply-font) !important;
-  font-weight: 350 !important;
-  font-variation-settings: "wght" 350;
+  font-weight: 365 !important;
+  font-variation-settings: "wght" 365;
 }
 
 
