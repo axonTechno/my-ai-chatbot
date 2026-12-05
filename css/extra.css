@@ -974,3 +974,33 @@ body.dark .history-item.active { background: #292a2d !important; }
     text-overflow: ellipsis;
   }
 }
+
+
+/* Main Chat top controls: soft white bubbles over the blue header fade. */
+.topbar #menuBtn,
+.topbar #chatActionsBtn {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .88) !important;
+  border: 1px solid rgba(255, 255, 255, .92) !important;
+  box-shadow: 0 2px 9px rgba(28, 73, 120, .09) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.topbar #reasoningModeBtn {
+  min-height: 40px !important;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .88) !important;
+  border: 1px solid rgba(255, 255, 255, .92) !important;
+  box-shadow: 0 2px 9px rgba(28, 73, 120, .09) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.topbar #menuBtn:hover,
+.topbar #chatActionsBtn:hover,
+.topbar #reasoningModeBtn:hover {
+  background: #fff !important;
+}
