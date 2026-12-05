@@ -1023,7 +1023,7 @@ body.dark .history-item.active { background: #292a2d !important; }
 .msg.ai .msg-body,
 .code-message.assistant,
 .code-message.assistant .msg-body {
-  font-size: var(--chat-font, 16px);
+  font-size: var(--chat-font, 18.5px);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -1048,18 +1048,14 @@ body.dark .history-item.active { background: #292a2d !important; }
 }
 
 
-/* Restore AXON original lightweight sans-serif reply typography.
-   Text-size preferences apply to both chat workspaces. */
-body[data-text-size="sm"] { --chat-font: 15px !important; }
-body[data-text-size="md"] { --chat-font: 17.5px !important; }
-body[data-text-size="lg"] { --chat-font: 19px !important; }
-body[data-text-size="xl"] { --chat-font: 22px !important; }
+/* Fixed default message size for Chat and Code. */
+:root { --chat-font: 18.5px !important; }
 
 .msg.ai .msg-body,
 .code-message.assistant,
 .code-message.assistant .msg-body {
   font-family: var(--axon-reply-font) !important;
-  font-size: var(--chat-font, 17.5px) !important;
+  font-size: var(--chat-font, 18.5px) !important;
   font-weight: 400 !important;
   line-height: 1.65;
 }
@@ -1085,7 +1081,7 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.assistant *,
 .code-message.assistant .msg-body,
 .code-message.assistant .msg-body * {
-  font-weight: 390 !important;
+  font-weight: 400 !important;
 }
 
 
@@ -1100,8 +1096,8 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.assistant .msg-body,
 .code-message.assistant .msg-body * {
   font-family: var(--axon-reply-font) !important;
-  font-weight: 390 !important;
-  font-variation-settings: "wght" 390;
+  font-weight: 400 !important;
+  font-variation-settings: normal;
 }
 .msg.assistant .msg-body,
 .msg.assistant .msg-body .md,
@@ -1110,7 +1106,7 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.assistant .msg-body,
 .code-message.assistant .msg-body .md,
 .code-message.assistant .msg-body .md * {
-  font-size: var(--chat-font, 16px) !important;
+  font-size: var(--chat-font, 18.5px) !important;
 }
 .msg.assistant .msg-body,
 .code-message.assistant,
@@ -1127,8 +1123,8 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.user .code-user-bubble,
 .code-message.user .code-user-content {
   font-family: var(--axon-reply-font) !important;
-  font-weight: 390 !important;
-  font-variation-settings: "wght" 390;
+  font-weight: 400 !important;
+  font-variation-settings: normal;
 }
 
 
@@ -1138,5 +1134,5 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.user,
 .code-message.user *,
 .code-message.user .code-user-content {
-  font-size: var(--chat-font, 17.5px) !important;
+  font-size: var(--chat-font, 18.5px) !important;
 }
