@@ -1100,8 +1100,8 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.assistant .msg-body,
 .code-message.assistant .msg-body * {
   font-family: var(--axon-reply-font) !important;
-  font-weight: 400 !important;
-  font-variation-settings: "wght" 400;
+  font-weight: 350 !important;
+  font-variation-settings: "wght" 350;
 }
 .msg.assistant .msg-body,
 .msg.assistant .msg-body .md,
@@ -1127,6 +1127,6 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.user .code-user-bubble,
 .code-message.user .code-user-content {
   font-family: var(--axon-reply-font) !important;
-  font-weight: 400 !important;
-  font-variation-settings: "wght" 400;
+  font-weight: 350 !important;
+  font-variation-settings: "wght" 350;
 }
