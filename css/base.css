@@ -749,9 +749,11 @@ body code * {
 }
 
 
-/* Main Chat header: remove every painted header layer. */
+/* Main Chat header: transparent controls over the AXON Code-style blue top fade. */
 header.topbar,
 .topbar {
+  position: relative;
+  isolation: isolate;
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -760,9 +762,19 @@ header.topbar,
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-.topbar::before,
+.topbar::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(-1 * var(--safe-top));
+  left: -12px;
+  right: -12px;
+  height: 180px;
+  background: linear-gradient(180deg, rgba(93, 166, 255, .30) 0%, rgba(150, 198, 255, .13) 48%, transparent 100%) !important;
+}
 .topbar::after {
   content: none !important;
   display: none !important;
-  background: transparent !important;
 }
