@@ -1077,3 +1077,13 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.assistant .msg-body .md th {
   font-size: inherit !important;
 }
+
+/* AXON AI replies: exact lightweight 350 weight in Chat and Code. */
+.msg.ai .msg-body,
+.msg.ai .msg-body *,
+.code-message.assistant,
+.code-message.assistant *,
+.code-message.assistant .msg-body,
+.code-message.assistant .msg-body * {
+  font-weight: 350 !important;
+}
