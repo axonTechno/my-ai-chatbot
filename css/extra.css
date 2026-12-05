@@ -1087,3 +1087,34 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.assistant .msg-body * {
   font-weight: 350 !important;
 }
+
+
+/* Typography fix: chat messages use .msg.assistant (not .msg.ai).
+   Apply size and true variable Roboto weight to rendered Markdown in Chat and Code. */
+:root {
+  --axon-reply-font: "Roboto", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.msg.assistant .msg-body,
+.msg.assistant .msg-body *,
+.code-message.assistant,
+.code-message.assistant *,
+.code-message.assistant .msg-body,
+.code-message.assistant .msg-body * {
+  font-family: var(--axon-reply-font) !important;
+  font-weight: 350 !important;
+  font-variation-settings: "wght" 350;
+}
+.msg.assistant .msg-body,
+.msg.assistant .msg-body .md,
+.msg.assistant .msg-body .md *,
+.code-message.assistant,
+.code-message.assistant .msg-body,
+.code-message.assistant .msg-body .md,
+.code-message.assistant .msg-body .md * {
+  font-size: var(--chat-font, 16px) !important;
+}
+.msg.assistant .msg-body,
+.code-message.assistant,
+.code-message.assistant .msg-body {
+  line-height: 1.65 !important;
+}
