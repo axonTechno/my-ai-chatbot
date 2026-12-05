@@ -749,10 +749,17 @@ body code * {
 }
 
 
-/* Main Chat header: transparent controls over the AXON Code-style blue top fade. */
+/* Main Chat: remove the header bar from layout; keep its controls floating like AXON Code. */
 header.topbar,
 .topbar {
-  position: relative;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: calc(42px + var(--safe-top)) !important;
+  min-height: calc(42px + var(--safe-top)) !important;
+  padding: var(--safe-top) 12px 0 !important;
   isolation: isolate;
   background: transparent !important;
   background-color: transparent !important;
@@ -774,7 +781,5 @@ header.topbar,
   height: 180px;
   background: linear-gradient(180deg, rgba(93, 166, 255, .30) 0%, rgba(150, 198, 255, .13) 48%, transparent 100%) !important;
 }
-.topbar::after {
-  content: none !important;
-  display: none !important;
-}
+.topbar::after { content: none !important; display: none !important; }
+.topbar-left, .topbar-right { position: relative; z-index: 1; }
