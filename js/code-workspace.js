@@ -2,7 +2,7 @@
 import { sendChat } from "./ai.js";
 import { renderMarkdown } from "./markdown.js";
 import { openSidebar, closeSidebar } from "./sidebar.js";
-import { copyText, openMenu, toast } from "./ui.js";
+import { copyText, toast } from "./ui.js";
 
 const STORAGE_KEY = "axon_code_chat_v1";
 const CODING_SYSTEM = [
@@ -22,10 +22,10 @@ let conversationVisible = false;
 
 const CODE_MODEL_KEY = "axon_code_model_v1";
 const CODE_MODELS = [
-  { id: "auto", label: "AXON Auto", image: "./axon_newlogo.png", brand: "AXON" },
-  { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash", image: "https://cdn.simpleicons.org/googlegemini/8E75B2", brand: "Google Gemini" },
-  { id: "glm-4.7-flash", label: "GLM-4.7 Flash", image: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg", brand: "Z.ai" },
-  { id: "qwen3-coder-next", label: "Qwen3-Coder-Next", image: "https://cdn.simpleicons.org/qwen/615CED", brand: "Qwen" }
+  { id: "auto", label: "AXON Auto", image: "./axon_newlogo.png", brand: "AXON", ability: "Automatically selects an available model for your coding task." },
+  { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash", image: "https://cdn.simpleicons.org/googlegemini/8E75B2", brand: "Google Gemini", ability: "Fast everyday coding, explanations and quick debugging." },
+  { id: "glm-4.7-flash", label: "GLM-4.7 Flash", image: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg", brand: "Z.ai", ability: "Useful for code generation, debugging and structured problem-solving." },
+  { id: "qwen3-coder-next", label: "Qwen3-Coder-Next", image: "https://cdn.simpleicons.org/qwen/615CED", brand: "Qwen", ability: "Coding-focused model for code analysis, completion and larger tasks." }
 ];
 let selectedCodeModel = (() => {
   try { return localStorage.getItem(CODE_MODEL_KEY) || "auto"; }
@@ -47,19 +47,85 @@ function paintCodeModel() {
   }
 }
 
-function openCodeModelMenu(anchor) {
-  openMenu(CODE_MODELS.map((model) => ({
-    label: model.label,
-    image: model.image,
-    imageAlt: model.brand,
-    selected: model.id === selectedCodeModel,
-    onClick: () => {
+function closeCodeModelSheet() {
+  document.querySelector(".code-model-sheet-backdrop")?.remove();
+  document.querySelector(".code-model-sheet")?.remove();
+}
+
+function openCodeModelMenu() {
+  closeCodeModelSheet();
+  const backdrop = document.createElement("button");
+  backdrop.type = "button";
+  backdrop.className = "code-model-sheet-backdrop";
+  backdrop.setAttribute("aria-label", "Close model selector");
+  backdrop.addEventListener("click", closeCodeModelSheet);
+
+  const sheet = document.createElement("section");
+  sheet.className = "code-model-sheet";
+  sheet.setAttribute("role", "dialog");
+  sheet.setAttribute("aria-modal", "true");
+  sheet.setAttribute("aria-label", "Choose AXON Code model");
+
+  const header = document.createElement("div");
+  header.className = "code-model-sheet-header";
+  const handle = document.createElement("span");
+  handle.className = "code-model-sheet-handle";
+  const title = document.createElement("h2");
+  title.textContent = "Choose a model";
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "code-model-sheet-close";
+  close.setAttribute("aria-label", "Close");
+  close.textContent = "×";
+  close.addEventListener("click", closeCodeModelSheet);
+  header.append(handle, title, close);
+
+  const list = document.createElement("div");
+  list.className = "code-model-sheet-list";
+  CODE_MODELS.forEach((model) => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "code-model-option";
+    if (model.id === selectedCodeModel) option.classList.add("is-selected");
+
+    const logo = document.createElement("img");
+    logo.className = "code-model-option-logo";
+    logo.src = model.image;
+    logo.alt = model.brand + " logo";
+    logo.addEventListener("error", () => { logo.hidden = true; });
+
+    const copy = document.createElement("span");
+    copy.className = "code-model-option-copy";
+    const name = document.createElement("span");
+    name.className = "code-model-option-name";
+    name.textContent = model.label;
+    const ability = document.createElement("span");
+    ability.className = "code-model-option-ability";
+    ability.textContent = model.ability;
+    copy.append(name, ability);
+
+    const check = document.createElement("span");
+    check.className = "code-model-option-check";
+    check.textContent = model.id === selectedCodeModel ? "✓" : "";
+    option.append(logo, copy, check);
+    option.addEventListener("click", () => {
       selectedCodeModel = model.id;
       try { localStorage.setItem(CODE_MODEL_KEY, selectedCodeModel); } catch {}
       paintCodeModel();
+      closeCodeModelSheet();
       toast(model.id === "auto" ? "AXON Auto selected" : "Model selected. Provider availability depends on Worker configuration.");
+    });
+    list.appendChild(option);
+  });
+
+  sheet.append(header, list);
+  document.body.append(backdrop, sheet);
+  document.addEventListener("keydown", function onEscape(event) {
+    if (event.key === "Escape") {
+      closeCodeModelSheet();
+      document.removeEventListener("keydown", onEscape);
     }
-  })), anchor);
+  });
 }
 
 function loadMessages() {
@@ -315,7 +381,7 @@ export function initCodeWorkspace() {
   render();
   paintCodeModel();
 
-  $("#codeModelButton")?.addEventListener("click", (event) => openCodeModelMenu(event.currentTarget));
+  $("#codeModelButton")?.addEventListener("click", () => openCodeModelMenu());
   $("#axonCodeBtn")?.addEventListener("click", openCodeWorkspace);
 
   $("#codeMenuBtn")?.addEventListener("click", () => {
