@@ -402,6 +402,9 @@ body.dark .brand {
   overscroll-behavior: contain;
   padding: 68px 16px 18px;
   scroll-behavior: smooth;
+  /* Match the main chat's soft bottom fade without fading the composer. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 72px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 72px), transparent 100%);
 }
 .code-welcome {
   min-height: calc(100% - 8px);
