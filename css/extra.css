@@ -563,6 +563,8 @@ body.dark .brand {
   padding-bottom: 28vh;
 }
 .code-welcome {
+  position: relative;
+  isolation: isolate;
   transform: translateY(30px);
   font-size: clamp(20px, 4.8vw, 22px);
   gap: 13px;
@@ -571,6 +573,22 @@ body.dark .brand {
 .code-welcome-logo {
   width: 64px;
   height: 64px;
+}
+.code-welcome::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -68px;
+  left: -16px;
+  right: -16px;
+  height: 320px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(93, 166, 255, .30) 0%,
+    rgba(150, 198, 255, .13) 48%,
+    transparent 100%
+  );
 }
 .code-composer-wrap {
   background: linear-gradient(
