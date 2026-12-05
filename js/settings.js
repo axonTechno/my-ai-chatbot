@@ -33,13 +33,6 @@ export function applyTheme() {
   });
 }
 
-export function applyTextSize() {
-  document.body.dataset.textSize = store.settings.textSize || "md";
-  $$("[data-size-choice]").forEach((btn) => {
-    btn.setAttribute("aria-checked", String(btn.dataset.sizeChoice === (store.settings.textSize || "md")));
-  });
-}
-
 /* ================= PAGES ================= */
 
 export function closeAllPages() {
@@ -330,7 +323,6 @@ function paintSettings() {
   if (urlLabel) urlLabel.textContent = workerUrl("");
 
   applyTheme();
-  applyTextSize();
 }
 
 function renderHistoryData() {
@@ -649,24 +641,6 @@ export function initSettings() {
     toast("Reply language: " + select.value);
   });
 
-  /* theme */
-  $$("[data-theme-choice]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      store.settings.theme = btn.dataset.themeChoice;
-      persistSettings();
-      applyTheme();
-    });
-  });
-
-  /* text size */
-  $$("[data-size-choice]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      store.settings.textSize = btn.dataset.sizeChoice;
-      persistSettings();
-      applyTextSize();
-    });
-  });
-
   /* response style radio cards */
   $("#responseStyleOptions")?.addEventListener("click", (event) => {
     const option = event.target.closest("[data-response-style]");
@@ -747,7 +721,7 @@ export function initSettings() {
   $("#resetSettingsBtn")?.addEventListener("click", async () => {
     const ok = await confirmDialog({
       title: "Reset settings?",
-      text: "Language, theme, text size and other preferences return to defaults. Chats are kept.",
+      text: "Language and other preferences return to defaults. Chats are kept.",
       okLabel: "Reset"
     });
     if (!ok) return;
