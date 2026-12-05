@@ -119,6 +119,7 @@ export function openMenu(items, anchor) {
     menu.appendChild(btn);
   });
 
+  menu.classList.toggle("reasoning-mode-menu", anchor?.id === "reasoningModeBtn");
   menu.classList.remove("hidden");
 
   /* Keep chat actions inside the open hamburger sidebar on phones. */
@@ -130,7 +131,13 @@ export function openMenu(items, anchor) {
   menu.style.overflowY = "auto";
   menu.style.overflowX = "hidden";
 
-  if (vw <= 700 && sidebar) {
+  if (anchor?.id === "reasoningModeBtn") {
+    menu.style.width = "calc(100vw - 16px)";
+    menu.style.maxWidth = "none";
+    menu.style.maxHeight = "min(42vh, 260px)";
+    menu.style.left = "8px";
+    menu.style.top = "calc(env(safe-area-inset-top, 0px) + 8px)";
+  } else if (vw <= 700 && sidebar) {
     const panel = sidebar.getBoundingClientRect();
     const availableHeight = Math.max(120, panel.height - 24);
     menu.style.width = `${Math.max(180, panel.width - 24)}px`;
