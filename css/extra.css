@@ -1008,7 +1008,7 @@ body.dark .history-item.active { background: #292a2d !important; }
 
 /* Unified ChatGPT-like typography for AXON Chat and AXON Code assistant replies. */
 :root {
-  --axon-reply-font: "EB Garamond", Georgia, serif;
+  --axon-reply-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 .msg.ai .msg-body,
 .msg.ai .msg-body *,
@@ -1045,4 +1045,35 @@ body.dark .history-item.active { background: #292a2d !important; }
 .code-message.assistant strong,
 .code-message.assistant b {
   font-weight: 400 !important;
+}
+
+
+/* Restore AXON original lightweight sans-serif reply typography.
+   Text-size preferences apply to both chat workspaces. */
+body[data-text-size="sm"] { --chat-font: 15px !important; }
+body[data-text-size="md"] { --chat-font: 16px !important; }
+body[data-text-size="lg"] { --chat-font: 19px !important; }
+body[data-text-size="xl"] { --chat-font: 22px !important; }
+
+.msg.ai .msg-body,
+.code-message.assistant,
+.code-message.assistant .msg-body {
+  font-family: var(--axon-reply-font) !important;
+  font-size: var(--chat-font, 16px) !important;
+  font-weight: 400 !important;
+  line-height: 1.65;
+}
+.msg.ai .msg-body .md,
+.code-message.assistant .msg-body .md,
+.msg.ai .msg-body .md p,
+.msg.ai .msg-body .md li,
+.msg.ai .msg-body .md blockquote,
+.msg.ai .msg-body .md td,
+.msg.ai .msg-body .md th,
+.code-message.assistant .msg-body .md p,
+.code-message.assistant .msg-body .md li,
+.code-message.assistant .msg-body .md blockquote,
+.code-message.assistant .msg-body .md td,
+.code-message.assistant .msg-body .md th {
+  font-size: inherit !important;
 }
