@@ -1004,3 +1004,45 @@ body.dark .history-item.active { background: #292a2d !important; }
 .topbar #reasoningModeBtn:hover {
   background: #fff !important;
 }
+
+
+/* Unified ChatGPT-like typography for AXON Chat and AXON Code assistant replies. */
+:root {
+  --axon-reply-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.msg.ai .msg-body,
+.msg.ai .msg-body *,
+.code-message.assistant,
+.code-message.assistant .msg-body,
+.code-message.assistant .msg-body * {
+  font-family: var(--axon-reply-font) !important;
+  font-weight: 400 !important;
+  font-style: normal;
+  letter-spacing: normal;
+}
+.msg.ai .msg-body,
+.code-message.assistant,
+.code-message.assistant .msg-body {
+  font-size: var(--chat-font, 16px);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.msg.ai .msg-body .md h1,
+.msg.ai .msg-body .md h2,
+.msg.ai .msg-body .md h3,
+.msg.ai .msg-body .md h4,
+.code-message.assistant .md h1,
+.code-message.assistant .md h2,
+.code-message.assistant .md h3,
+.code-message.assistant .md h4 {
+  font-family: var(--axon-reply-font) !important;
+  font-weight: 400 !important;
+  letter-spacing: normal;
+}
+.msg.ai .msg-body strong,
+.msg.ai .msg-body b,
+.code-message.assistant strong,
+.code-message.assistant b {
+  font-weight: 400 !important;
+}
