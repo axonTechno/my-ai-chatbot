@@ -1078,7 +1078,7 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
   font-size: inherit !important;
 }
 
-/* AXON AI replies: exact lightweight 350 weight in Chat and Code. */
+/* AXON AI replies: regular 400 weight in Chat and Code. */
 .msg.ai .msg-body,
 .msg.ai .msg-body *,
 .code-message.assistant,
@@ -1101,8 +1101,8 @@ body[data-text-size="xl"] { --chat-font: 22px !important; }
 .code-message.assistant .msg-body,
 .code-message.assistant .msg-body * {
   font-family: var(--axon-reply-font) !important;
-  font-weight: 350 !important;
-  font-variation-settings: "wght" 350;
+  font-weight: 400 !important;
+  font-variation-settings: "wght" 400;
 }
 .msg.assistant .msg-body,
 .msg.assistant .msg-body .md,
