@@ -13,9 +13,19 @@
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
-  /* Fade the conversation at the bottom; the separate composer stays clear. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 72px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 72px), transparent 100%);
+  position: relative;
+}
+.chat-area::after {
+  content: "";
+  display: block;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  height: 88px;
+  margin-top: -88px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0%, var(--bg) 100%);
 }
 
 .chat-inner {
