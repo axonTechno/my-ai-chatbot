@@ -747,3 +747,11 @@ body code * {
 .action-menu.reasoning-mode-menu button.selected {
   background: color-mix(in srgb, #5DA6FF 10%, var(--surface));
 }
+
+
+/* Main Chat header: fully transparent, matching the AXON Code workspace. */
+.topbar {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
