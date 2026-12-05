@@ -954,3 +954,23 @@ body.dark .history-item.active { background: #292a2d !important; }
 @media (max-height: 620px) {
   .code-model-sheet { height: 72vh; min-height: 340px; }
 }
+
+
+/* Center the reasoning preference selector at the top; keep menu and options at the edges. */
+@media (min-width: 0px) {
+  .topbar-right { position: static !important; }
+  .topbar .reasoning-selector {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 2;
+    max-width: calc(100vw - 132px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar .reasoning-selector span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
