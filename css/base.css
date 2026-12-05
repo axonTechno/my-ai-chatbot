@@ -745,7 +745,7 @@ body code * {
   font-weight: 400;
 }
 .action-menu.reasoning-mode-menu button.selected {
-  background: color-mix(in srgb, #5DA6FF 10%, var(--surface));
+  background: color-mix(in srgb, #808080 13%, var(--surface));
 }
 
 
