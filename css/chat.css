@@ -14,8 +14,8 @@
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
   /* Restore the original chat conversation fade; keep composer separate. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 72px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 72px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 72px, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 72px, #000 100%);
 }
 
 .chat-inner {
