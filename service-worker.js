@@ -6,7 +6,7 @@
    • Never caches AI requests
    ========================================================= */
 
-const VERSION = "axon-v2.1.43";
+const VERSION = "axon-v2.1.44";
 const CACHE_NAME = `axon-${VERSION}`;
 
 const APP_SHELL = [
