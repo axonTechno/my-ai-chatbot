@@ -6,7 +6,7 @@
    • Never caches AI requests
    ========================================================= */
 
-const VERSION = "axon-v2.1.44";
+const VERSION = "axon-v2.1.45";
 const CACHE_NAME = `axon-${VERSION}`;
 
 const APP_SHELL = [
@@ -50,7 +50,6 @@ const APP_SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      /* addAll fails as a whole if one file is missing — add individually */
       Promise.all(
         APP_SHELL.map((url) =>
           cache.add(url).catch(() => {
@@ -60,8 +59,6 @@ self.addEventListener("install", (event) => {
       )
     )
   );
-  /* Activate the new version immediately — otherwise an old cached
-     shell can keep serving the previous UI for days. */
   self.skipWaiting();
 });
 
@@ -95,7 +92,6 @@ self.addEventListener("fetch", (event) => {
   if (isAICall(url)) return;
   if (url.origin !== self.location.origin) return;
 
-  /* Navigations: network first, fall back to the cached shell offline. */
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -109,8 +105,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  /* Static assets: NETWORK FIRST so a redeploy is visible immediately.
-     The cache is only a fallback when the network fails (offline). */
   event.respondWith(
     fetch(request)
       .then((response) => {
@@ -123,4 +117,3 @@ self.addEventListener("fetch", (event) => {
       .catch(() => caches.match(request).then((cached) => cached || caches.match("./index.html")))
   );
 });
-
