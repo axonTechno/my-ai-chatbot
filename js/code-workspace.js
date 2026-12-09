@@ -25,7 +25,7 @@ const CODE_MODELS = [
   { id: "auto", label: "AXON Auto", image: "./axon_newlogo.png", brand: "AXON", ability: "Automatically selects an available model for your coding task." },
   { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash", image: "https://cdn.simpleicons.org/googlegemini/8E75B2", brand: "Google Gemini", ability: "Fast everyday coding, explanations and quick debugging." },
   { id: "glm-4.7-flash", label: "GLM-4.7 Flash", image: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg", brand: "Z.ai", ability: "Useful for code generation, debugging and structured problem-solving." },
-  { id: "qwen3-coder-next", label: "Qwen3-Coder-Next", image: "https://cdn.simpleicons.org/qwen/615CED", brand: "Qwen", ability: "Coding-focused model for code analysis, completion and larger tasks." }
+  { id: "nemotron-3-ultra-free", label: "Nemotron 3 Ultra (Free)", image: "https://cdn.simpleicons.org/nvidia/76B900", brand: "NVIDIA", ability: "Advanced coding agents, deep reasoning and up to 1M-token context. Free endpoint; rate limits apply." }
 ];
 let selectedCodeModel = (() => {
   try { return localStorage.getItem(CODE_MODEL_KEY) || "auto"; }
