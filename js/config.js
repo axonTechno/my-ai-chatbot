@@ -31,6 +31,16 @@ export const MODELS = [
     vision: true,
     video: true,
     reasoning: true
+  },
+  {
+    id: "nemotron-3-ultra-free",
+    label: "NVIDIA Nemotron 3 Ultra (Free)",
+    description: "Advanced reasoning and coding agents · 1M-token context · OpenRouter free endpoint (rate-limited)",
+    fallback: false,
+    free: true,
+    vision: false,
+    video: false,
+    reasoning: true
   }
 ];
 
