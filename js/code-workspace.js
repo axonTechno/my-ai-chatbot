@@ -193,7 +193,7 @@ function render(forceScroll = false) {
         const modelInfo = message.modelInfo;
         const model = CODE_MODELS.find((item) =>
           item.id === modelInfo.requested ||
-          (item.id === "auto" && String(modelInfo.model || "").includes("nemotron")) ||
+          (item.id === "auto" && (modelInfo.requested === "auto" || String(modelInfo.model || "").includes("nemotron-3.5-super-vl"))) ||
           (item.id === "glm-4.7-flash" && String(modelInfo.model || "").includes("glm-4.7")) ||
           (item.id === "gemini-3.8-flash" && String(modelInfo.model || "").includes("gemini")) ||
           (item.id === "qwen3-coder-next" && String(modelInfo.model || "").includes("qwen"))
