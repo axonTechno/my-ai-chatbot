@@ -401,6 +401,11 @@ export function initCodeWorkspace() {
     $("#codeMenuBtn")?.setAttribute("aria-expanded", String(opening));
   });
 
+  $("#codeSendButton")?.addEventListener("click", () => {
+    if (busy) stopGeneration();
+    else submitMessage();
+  });
+
   $("#codeComposerForm")?.addEventListener("submit", (event) => {
     event.preventDefault();
     submitMessage();
