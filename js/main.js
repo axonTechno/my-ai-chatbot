@@ -30,8 +30,46 @@ import { currentModelLabel } from "./ai.js";
 import { closeShareSheet } from "./share.js";
 import { initCodeWorkspace } from "./code-workspace.js";
 
+const ANALYTICS_TRACK_URL = "https://axon-api-staging.axontechno.workers.dev/analytics/track";
+const ANALYTICS_VISITOR_KEY = "axon_analytics_visitor_v1";
+
+function initVisitorAnalytics() {
+  try {
+    let visitorId = localStorage.getItem(ANALYTICS_VISITOR_KEY);
+    if (!visitorId || !/^[a-zA-Z0-9-]{20,80}$/.test(visitorId)) {
+      visitorId = globalThis.crypto?.randomUUID?.() ||
+        Array.from(crypto.getRandomValues(new Uint8Array(18)), value => value.toString(16).padStart(2, "0")).join("");
+      localStorage.setItem(ANALYTICS_VISITOR_KEY, visitorId);
+    }
+
+    const params = new URLSearchParams(location.search);
+    const campaign = params.get("utm_source");
+    const referrer = document.referrer ? new URL(document.referrer).hostname : "";
+    const source = (campaign || referrer || "Direct").slice(0, 80);
+
+    const track = () => {
+      if (document.visibilityState === "hidden") return;
+      fetch(ANALYTICS_TRACK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitor_id: visitorId, source }),
+        keepalive: true
+      }).catch(() => {});
+    };
+
+    track();
+    window.setInterval(track, 4 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") track();
+    });
+  } catch (error) {
+    console.warn("[axon] Visitor analytics unavailable:", error);
+  }
+}
+
 async function boot() {
   loadAll();
+  initVisitorAnalytics();
   try {
     const migratedImages = await migrateLegacyImages(store.chats);
     if (migratedImages) {
