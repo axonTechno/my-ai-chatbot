@@ -1144,3 +1144,39 @@ body.dark .history-item.active { background: #292a2d !important; }
 .code-message.assistant .msg-body .md * {
   font-size: 14px !important;
 }
+
+
+/* AXON Code snippets: soft grey editor surface with compact code typography. */
+.code-message.assistant .code-block {
+  background: #f0f1f3;
+  border: 1px solid #d9dce1;
+  color: #30343b;
+}
+.code-message.assistant .code-block .code-head {
+  background: #e7e9ed;
+  border-bottom: 1px solid #d9dce1;
+}
+.code-message.assistant .code-block .code-lang {
+  color: #626b78;
+}
+.code-message.assistant .code-block .code-copy {
+  color: #414956;
+  background: rgba(50, 60, 75, .08);
+}
+.code-message.assistant .code-block .code-copy:hover {
+  background: rgba(50, 60, 75, .14);
+}
+.code-message.assistant .code-block pre {
+  background: transparent;
+}
+.code-message.assistant .code-block code {
+  color: #30343b;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.code-message.assistant .code-block .tok-key { color: #7650a8; }
+.code-message.assistant .code-block .tok-str { color: #28734a; }
+.code-message.assistant .code-block .tok-num { color: #9a641d; }
+.code-message.assistant .code-block .tok-com { color: #7b828c; }
+.code-message.assistant .code-block .tok-fn { color: #246b9b; }
+.code-message.assistant .code-block .tok-tag { color: #a34f72; }
