@@ -591,13 +591,7 @@ body.dark .brand {
   );
 }
 .code-composer-wrap {
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    color-mix(in srgb, var(--bg) 88%, transparent) 22%,
-    var(--bg) 54%,
-    color-mix(in srgb, #287DEB 9%, var(--bg)) 100%
-  );
+  background: transparent;
 }
 .code-composer {
   transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
