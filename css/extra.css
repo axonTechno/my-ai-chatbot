@@ -1233,10 +1233,23 @@ body.dark .history-item.active { background: #292a2d !important; }
   flex-direction: column;
   align-items: stretch;
 }
-#axonCodePage .code-message {
+/* Keep AI replies full-width, but let user bubbles size to their content. */
+#axonCodePage .code-message.assistant {
   width: 100% !important;
   max-width: none !important;
   min-width: 0;
+  box-sizing: border-box;
+}
+#axonCodePage .code-message.user {
+  width: fit-content !important;
+  max-width: min(90%, 660px) !important;
+  min-width: 0;
+  align-self: flex-end;
+  box-sizing: border-box;
+}
+#axonCodePage .code-message.user .code-user-bubble {
+  width: fit-content;
+  max-width: 100%;
   box-sizing: border-box;
 }
 #axonCodePage .code-message.assistant,
