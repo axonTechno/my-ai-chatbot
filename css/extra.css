@@ -517,8 +517,8 @@ body.dark .brand {
 }
 
 /* AXON Code conversation polish */
-.code-message.user { max-width: min(88%, 620px); align-self: flex-end; background: transparent; padding: 0; }
-.code-user-bubble { display:flex; align-items:flex-start; gap:8px; max-width:100%; box-sizing:border-box; padding:11px 15px; border-radius:19px; background:var(--surface-2,rgba(120,120,140,.10)); color:var(--text); border:0; }
+.code-message.user { max-width: min(90%, 660px); align-self: flex-end; background: transparent; padding: 0; }
+.code-user-bubble { display:flex; align-items:flex-start; gap:8px; max-width:100%; padding:11px 13px 11px 15px; border-radius:18px; background:var(--surface-2,rgba(120,120,140,.10)); color:var(--text); border:0; }
 .code-user-content { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.55; }
 .code-user-more { flex:0 0 25px; width:25px; height:25px; display:grid; place-items:center; border:0; border-radius:8px; background:transparent; color:var(--muted); opacity:.75; }
 .code-user-more svg { width:17px;height:17px; }
