@@ -1135,3 +1135,12 @@ body.dark .history-item.active { background: #292a2d !important; }
 .code-message.user .code-user-content {
   font-size: var(--chat-font, 18.5px) !important;
 }
+
+
+/* AXON Code assistant reply size: fixed at 14px after settings removal. */
+.code-message.assistant,
+.code-message.assistant .msg-body,
+.code-message.assistant .msg-body .md,
+.code-message.assistant .msg-body .md * {
+  font-size: 14px !important;
+}
