@@ -189,6 +189,12 @@ function render(forceScroll = false) {
         body.appendChild(thinking);
       }
       node.appendChild(body);
+      if (message.stopped) {
+        const stopped = document.createElement("div");
+        stopped.className = "code-thinking-stopped";
+        stopped.textContent = "Thinking stopped";
+        node.appendChild(stopped);
+      }
       if (message.modelInfo) {
         const modelInfo = message.modelInfo;
         const model = CODE_MODELS.find((item) =>
@@ -336,8 +342,13 @@ async function requestAssistant(text, assistant) {
     saveMessages(); render();
   } catch (error) {
     assistant.pending = false;
-    assistant.error = true;
-    assistant.content = error?.code === "aborted" ? "Response stopped." : (error?.message || "I couldn't complete that request. Please try again.");
+    if (error?.code === "aborted" || controller?.signal.aborted) {
+      assistant.stopped = true;
+      assistant.error = false;
+    } else {
+      assistant.error = true;
+      assistant.content = error?.message || "I couldn't complete that request. Please try again.";
+    }
     saveMessages(); render();
   } finally {
     controller = null; activeAssistantId = null; setBusy(false);
