@@ -1257,3 +1257,33 @@ body.dark .history-item.active { background: #292a2d !important; }
 #axonCodePage .code-message.assistant .md table {
   table-layout: auto;
 }
+
+
+/* AXON Code prose replies: Inter, clean 15px typography. */
+#axonCodePage .code-message.assistant,
+#axonCodePage .code-message.assistant .msg-body,
+#axonCodePage .code-message.assistant .msg-body .md,
+#axonCodePage .code-message.assistant .msg-body .md p,
+#axonCodePage .code-message.assistant .msg-body .md li,
+#axonCodePage .code-message.assistant .msg-body .md blockquote,
+#axonCodePage .code-message.assistant .msg-body .md td,
+#axonCodePage .code-message.assistant .msg-body .md th,
+#axonCodePage .code-message.assistant .msg-body .md h1,
+#axonCodePage .code-message.assistant .msg-body .md h2,
+#axonCodePage .code-message.assistant .msg-body .md h3,
+#axonCodePage .code-message.assistant .msg-body .md h4 {
+  font-family: "Inter", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+/* Keep generated code blocks compact and monospace. */
+#axonCodePage .code-message.assistant .code-block,
+#axonCodePage .code-message.assistant .code-block * {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+#axonCodePage .code-message.assistant .code-block code {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
