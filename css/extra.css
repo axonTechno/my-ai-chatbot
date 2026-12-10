@@ -1218,3 +1218,42 @@ body.dark .history-item.active { background: #292a2d !important; }
 .code-message.assistant .code-block code {
   font-size: 12px !important;
 }
+
+
+/* AXON Code: use the full chat column width like ChatGPT. Scoped to Code only. */
+#axonCodePage #codeChatArea,
+#axonCodePage #codeMessages {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#axonCodePage #codeMessages {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+#axonCodePage .code-message {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#axonCodePage .code-message.assistant,
+#axonCodePage .code-message.assistant .msg-body,
+#axonCodePage .code-message.assistant .msg-body .md {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#axonCodePage .code-message.assistant .code-block,
+#axonCodePage .code-message.assistant .md table,
+#axonCodePage .code-message.assistant .md pre {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+#axonCodePage .code-message.assistant .md table {
+  table-layout: auto;
+}
