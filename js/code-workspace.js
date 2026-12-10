@@ -345,12 +345,22 @@ async function requestAssistant(text, assistant) {
   }
 }
 
+function stopGeneration() {
+  if (!busy || !controller) return;
+  controller.abort();
+}
+
 function setBusy(value) {
   busy = Boolean(value);
   const button = $("#codeSendButton");
   if (button) {
-    button.disabled = busy;
-    button.setAttribute("aria-label", busy ? "Generating response" : "Send message");
+    button.disabled = false;
+    button.setAttribute("aria-label", busy ? "Stop generating" : "Send message");
+    button.title = busy ? "Stop generating" : "Send message";
+    button.innerHTML = busy
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="currentColor" stroke="none"/></svg>'
+      : '<svg aria-hidden="true"><use href="#i-arrow-up"/></svg>';
+    button.classList.toggle("is-stop", busy);
   }
   const input = $("#codeMessageInput");
   if (input) input.disabled = busy;
