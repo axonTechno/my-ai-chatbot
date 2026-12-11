@@ -330,9 +330,9 @@ function render(forceScroll = false) {
           actions.appendChild(button);
         };
         addAction('<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', "Copy", async () => toast(await copyText(message.content) ? "Copied" : "Could not copy"));
-        addAction('<svg viewBox="0 0 24 24"><path d="M7 10v10H4V10zM7 10l5-7a2 2 0 0 1 2 2l-1 5h5a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 1H7"/></svg>', "Like", () => { message.rating = message.rating === "like" ? null : "like"; saveMessages(); render(); }, message.rating === "like");
-        addAction('<svg viewBox="0 0 24 24"><path d="M7 14V4H4v10zM7 14l5 7a2 2 0 0 0 2-2l-1-5h5a2 2 0 0 0 2-2l-2-7a2 2 0 0 0-2-1H7"/></svg>', "Dislike", () => { message.rating = message.rating === "dislike" ? null : "dislike"; saveMessages(); render(); }, message.rating === "dislike");
-        if (index === messages.length - 1) addAction('<svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>', "Retry", () => retryAssistant(message.id));
+        addAction('<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-thumbs-up"/></svg>', "Like", () => { message.rating = message.rating === "like" ? null : "like"; saveMessages(); render(); }, message.rating === "like");
+        addAction('<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-thumbs-down"/></svg>', "Dislike", () => { message.rating = message.rating === "dislike" ? null : "dislike"; saveMessages(); render(); }, message.rating === "dislike");
+        if (index === messages.length - 1) addAction('<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg>', "Retry", () => retryAssistant(message.id));
         node.appendChild(actions);
       }
     }
