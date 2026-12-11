@@ -1300,3 +1300,13 @@ body.dark .history-item.active { background: #292a2d !important; }
   font-size: 12px !important;
   line-height: 1.55 !important;
 }
+
+/* AXON Code user messages: exactly match assistant prose typography. */
+#axonCodePage .code-message.user .code-user-bubble,
+#axonCodePage .code-message.user .code-user-content {
+  font-family: "Inter", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: normal !important;
+}
