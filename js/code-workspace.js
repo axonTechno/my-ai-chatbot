@@ -91,7 +91,7 @@ function openCodeSearch() {
       role.textContent = message.role === "user" ? "You" : "AXON";
       const snippet = document.createElement("span");
       snippet.className = "code-search-result-snippet";
-      const flat = message.content.replace(/\\s+/g, " ").trim();
+      const flat = message.content.replace(/\s+/g, " ").trim();
       const at = flat.toLocaleLowerCase().indexOf(query);
       const start = Math.max(0, at - 55);
       snippet.textContent = (start ? "… " : "") + flat.slice(start, start + 190) + (flat.length > start + 190 ? " …" : "");
