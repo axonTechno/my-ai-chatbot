@@ -2,7 +2,7 @@
 import { sendChat } from "./ai.js";
 import { renderMarkdown } from "./markdown.js";
 import { openSidebar, closeSidebar } from "./sidebar.js";
-import { copyText, toast } from "./ui.js";
+import { copyText, toast, openMenu, confirmDialog } from "./ui.js";
 
 const STORAGE_KEY = "axon_code_chat_v1";
 const CODING_SYSTEM = [
@@ -33,6 +33,103 @@ let selectedCodeModel = (() => {
 })();
 
 const $ = (selector) => document.querySelector(selector);
+function closeCodeSearch() {
+  document.querySelector(".code-search-overlay")?.remove();
+}
+
+function openCodeSearch() {
+  closeCodeSearch();
+  const overlay = document.createElement("section");
+  overlay.className = "code-search-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "Search in AXON Code chat");
+  const header = document.createElement("div");
+  header.className = "code-search-header";
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "code-search-back";
+  back.setAttribute("aria-label", "Close search");
+  back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+  back.addEventListener("click", closeCodeSearch);
+  const input = document.createElement("input");
+  input.type = "search";
+  input.className = "code-search-input";
+  input.placeholder = "Search in chat";
+  input.setAttribute("aria-label", "Search messages");
+  input.autocomplete = "off";
+  const results = document.createElement("div");
+  results.className = "code-search-results";
+  const updateResults = () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    results.replaceChildren();
+    if (!query) {
+      const hint = document.createElement("p");
+      hint.className = "code-search-hint";
+      hint.textContent = "Search messages in this conversation";
+      results.appendChild(hint);
+      return;
+    }
+    const matches = messages.map((message) => message).filter((message) => message.content.toLocaleLowerCase().includes(query));
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "code-search-hint";
+      empty.textContent = "No matching messages";
+      results.appendChild(empty);
+      return;
+    }
+    const count = document.createElement("p");
+    count.className = "code-search-count";
+    count.textContent = matches.length + (matches.length === 1 ? " result" : " results");
+    results.appendChild(count);
+    matches.forEach((message) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "code-search-result";
+      const role = document.createElement("span");
+      role.className = "code-search-result-role";
+      role.textContent = message.role === "user" ? "You" : "AXON";
+      const snippet = document.createElement("span");
+      snippet.className = "code-search-result-snippet";
+      const flat = message.content.replace(/\\s+/g, " ").trim();
+      const at = flat.toLocaleLowerCase().indexOf(query);
+      const start = Math.max(0, at - 55);
+      snippet.textContent = (start ? "… " : "") + flat.slice(start, start + 190) + (flat.length > start + 190 ? " …" : "");
+      item.append(role, snippet);
+      item.addEventListener("click", () => {
+        conversationVisible = true;
+        render();
+        closeCodeSearch();
+        requestAnimationFrame(() => {
+          const target = document.querySelector('[data-code-message-id="' + CSS.escape(String(message.id)) + '"]');
+          target?.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+      results.appendChild(item);
+    });
+  };
+  input.addEventListener("input", updateResults);
+  header.append(back, input);
+  overlay.append(header, results);
+  document.body.appendChild(overlay);
+  updateResults();
+  requestAnimationFrame(() => input.focus());
+  overlay.addEventListener("keydown", (event) => { if (event.key === "Escape") closeCodeSearch(); });
+}
+
+function openCodeTopMenu(anchor) {
+  openMenu([
+    { label: "Search in chat", icon: "i-search", onClick: openCodeSearch },
+    { separator: true },
+    { label: "Delete all chat", icon: "i-trash", danger: true, onClick: async () => {
+      if (busy) { toast("Stop the current response before deleting the chat"); return; }
+      const ok = await confirmDialog({ title: "Delete all AXON Code chat?", text: "This permanently clears the coding conversation stored on this device.", okLabel: "Delete all", danger: true });
+      if (!ok) return;
+      messages = []; conversationVisible = false; saveMessages(); render(); toast("AXON Code chat deleted");
+    }}
+  ], anchor);
+}
+
 
 function paintCodeModel() {
   const model = CODE_MODELS.find((item) => item.id === selectedCodeModel) || CODE_MODELS[0];
@@ -152,6 +249,7 @@ function render(forceScroll = false) {
   messages.forEach((message, index) => {
     const node = document.createElement("article");
     node.className = "code-message " + message.role;
+    node.dataset.codeMessageId = String(message.id || index);
     if (message.role === "user") {
       const bubble = document.createElement("div");
       bubble.className = "code-user-bubble";
@@ -404,6 +502,15 @@ export function initCodeWorkspace() {
 
   $("#codeModelButton")?.addEventListener("click", () => openCodeModelMenu());
   $("#axonCodeBtn")?.addEventListener("click", openCodeWorkspace);
+
+  const topMenu = document.createElement("button");
+  topMenu.type = "button";
+  topMenu.id = "codeTopMenuBtn";
+  topMenu.className = "code-top-menu-button";
+  topMenu.setAttribute("aria-label", "More chat options");
+  topMenu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg>';
+  $("#axonCodePage")?.appendChild(topMenu);
+  topMenu.addEventListener("click", (event) => { event.stopPropagation(); openCodeTopMenu(topMenu); });
 
   $("#codeMenuBtn")?.addEventListener("click", () => {
     const opening = !document.querySelector("#sidebar")?.classList.contains("open");
