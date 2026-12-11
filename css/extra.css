@@ -1409,3 +1409,27 @@ body.dark .history-item.active { background: #292a2d !important; }
 }
 .code-search-result-role { font-size: 12px; font-weight: 600; color: var(--muted); }
 .code-search-result-snippet { font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+
+
+/* AXON Code feedback icons: selected Like/Dislike states use solid glyphs. */
+#axonCodePage .code-ai-actions button svg {
+  fill: none;
+  stroke: currentColor;
+}
+#axonCodePage .code-ai-actions button.active[aria-label="Like"] svg use,
+#axonCodePage .code-ai-actions button.active[aria-label="Dislike"] svg use {
+  fill: currentColor;
+  stroke: currentColor;
+}
+#axonCodePage .code-ai-actions button.active[aria-label="Like"],
+#axonCodePage .code-ai-actions button.active[aria-label="Dislike"] {
+  color: var(--text) !important;
+  background: var(--surface-2);
+}
+#axonCodePage .code-ai-actions button[aria-label="Retry"] svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
