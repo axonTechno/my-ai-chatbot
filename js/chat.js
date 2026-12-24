@@ -1160,7 +1160,8 @@ export async function flushOfflineQueue() {
 export function autoGrow(textarea) {
   if (!textarea) return;
   textarea.style.height = "auto";
-  textarea.style.height = `${Math.min(textarea.scrollHeight, 168)}px`;
+  const height = Math.min(Math.max(textarea.scrollHeight, 42), 168);
+  textarea.style.height = `${height}px`;
 }
 
 export function addPendingImages(images) {
@@ -1247,10 +1248,10 @@ export function initChatComposer() {
   input?.addEventListener("input", () => autoGrow(input));
 
   input?.addEventListener("keydown", (e) => {
-    const enterSends = store.settings.enterToSend !== false;
-    if (e.key === "Enter" && !e.shiftKey && enterSends && !e.isComposing) {
-      e.preventDefault();
-      submit();
+    // Enter inserts a newline; sending is handled by the send button.
+    // Let IME composition finish normally before processing keyboard input.
+    if (e.key === "Enter" && !e.isComposing) {
+      requestAnimationFrame(() => autoGrow(input));
     }
   });
 
