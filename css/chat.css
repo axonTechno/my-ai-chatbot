@@ -793,3 +793,68 @@ body.dark .welcome h1 {
   color: var(--danger);
   margin: 8px 0;
 }
+
+
+/* HelloJio-inspired adaptive composer */
+.composer {
+  min-height: 76px;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 34px;
+  background: #f4f4f4;
+  box-shadow: none;
+}
+
+.composer:focus-within {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.message-input {
+  min-height: 42px;
+  max-height: 168px;
+  padding: 9px 3px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.message-input::placeholder {
+  color: #a3a3a3;
+}
+
+.composer .voice-btn {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  color: #171717;
+  border-radius: 50%;
+}
+
+.composer .send-btn {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  box-shadow: none;
+}
+
+.composer .send-btn svg {
+  width: 23px;
+  height: 23px;
+}
+
+.composer .attach-btn,
+#attachBtn {
+  flex: 0 0 38px;
+}
+
+@media (max-width: 600px) {
+  .composer-wrap {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .composer {
+    border-radius: 34px;
+  }
+}
