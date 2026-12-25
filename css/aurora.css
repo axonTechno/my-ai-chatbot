@@ -1157,3 +1157,31 @@ body.dark .msg-error .btn.ghost {
   background: #0D3E7C !important;
   opacity: .55;
 }
+
+
+/* AXON: bright-blue circular send button. */
+.composer .send-btn {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #1579E6 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.composer .send-btn svg,
+.composer .send-btn svg * {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+.composer .send-btn:disabled {
+  background: #1579E6 !important;
+  opacity: .55;
+}
