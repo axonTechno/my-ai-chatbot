@@ -1185,3 +1185,43 @@ body.dark .msg-error .btn.ghost {
   background: #1579E6 !important;
   opacity: .55;
 }
+
+
+/* AXON: lock both mutually-exclusive composer actions to true circles.
+   The shared .send-btn class also carries flex sizing from the base sheet;
+   reset flex-basis/grow so mobile layout cannot stretch either control. */
+.composer #sendBtn.send-btn,
+.composer #stopBtn.send-btn,
+.composer .send-btn.stop-btn {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+.composer #sendBtn.send-btn,
+.composer #stopBtn.send-btn {
+  background: #1579E6 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.composer #sendBtn.send-btn svg,
+.composer #stopBtn.send-btn svg,
+.composer #sendBtn.send-btn svg *,
+.composer #stopBtn.send-btn svg * {
+  width: 19px !important;
+  height: 19px !important;
+  color: #fff !important;
+  stroke: #fff !important;
+}
