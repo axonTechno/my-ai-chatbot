@@ -1083,3 +1083,31 @@ body.dark .msg-error .btn.ghost {
   font-weight: 400 !important;
   letter-spacing: -0.01em;
 }
+
+
+/* Final composer override: a single flat grey field, with no visible boundary. */
+.composer {
+  background: #f4f4f4 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.composer:focus,
+.composer:focus-within,
+.composer:focus-visible {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.composer .message-input,
+.composer .message-input:focus,
+.composer .message-input:focus-visible {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
