@@ -1194,7 +1194,6 @@ body.dark .msg-error .btn.ghost {
 .composer #stopBtn.send-btn,
 .composer .send-btn.stop-btn {
   box-sizing: border-box !important;
-  display: inline-flex !important;
   flex: 0 0 38px !important;
   width: 38px !important;
   min-width: 38px !important;
@@ -1224,4 +1223,11 @@ body.dark .msg-error .btn.ghost {
   height: 19px !important;
   color: #fff !important;
   stroke: #fff !important;
+}
+
+
+/* Preserve the hidden state when switching between send and stop. */
+.composer #sendBtn.hidden,
+.composer #stopBtn.hidden {
+  display: none !important;
 }
