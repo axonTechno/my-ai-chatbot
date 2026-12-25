@@ -1111,3 +1111,29 @@ body.dark .msg-error .btn.ghost {
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* AXON: compact send control with the requested deep-blue icon. */
+.composer .send-btn {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  background: #f4f4f4 !important;
+  color: #0D3E7C !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+.composer .send-btn svg {
+  width: 19px !important;
+  height: 19px !important;
+  color: #0D3E7C !important;
+  stroke: #0D3E7C !important;
+  fill: none !important;
+}
+
+.composer .send-btn:disabled {
+  opacity: .55;
+  box-shadow: none !important;
+}
