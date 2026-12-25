@@ -1137,3 +1137,23 @@ body.dark .msg-error .btn.ghost {
   opacity: .55;
   box-shadow: none !important;
 }
+
+
+/* AXON: ChatGPT-style dark-blue send bubble with a white icon. */
+.composer .send-btn {
+  background: #0D3E7C !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.composer .send-btn svg,
+.composer .send-btn svg * {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+
+.composer .send-btn:disabled {
+  background: #0D3E7C !important;
+  opacity: .55;
+}
